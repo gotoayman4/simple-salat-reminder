@@ -163,6 +163,8 @@ dotnet run --project src/SimpleSalatReminder/SimpleSalatReminder.csproj
 - `VelopackApp.Build().Run()` must be the FIRST statement in `App.OnStartup`, before the single-instance mutex — it processes Velopack's `--veloapp-install`/update hook arguments. — 2026-11-28
 - Velopack owns and recreates `%LocalAppData%\SimpleSalatReminder\` (install root) on every install/overwrite — NEVER store user data there; `SettingsStore` uses `%AppData%\SimpleSalatReminder\` (Roaming) with a one-time legacy migration. — 2026-11-28
 - `dotnet tool restore` installs `vpk` as a local tool — invoke it as `dotnet vpk ...`, not bare `vpk`; `vpk pack` refuses a version already present in `Releases/` (clear it or bump the version). — 2026-11-28
+- WinForms `ColorDialog` has no `Title` property and WPF `Window` does not implement `System.Windows.Forms.IWin32Window` — call bare `ShowDialog()`, never `ShowDialog(window)` or set a `.Title`. — 2026-11-28
+- Test hooks on the app's `internal` WPF members reach the test suite via `[assembly: InternalsVisibleTo("SimpleSalatReminder.Tests")]` in `src/SimpleSalatReminder/Properties/AssemblyInfo.cs` — keep that attribute when adding more hooks. — 2026-11-28
 
 ### How to Use This File
 

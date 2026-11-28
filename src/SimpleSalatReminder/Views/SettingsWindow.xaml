@@ -155,6 +155,7 @@
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="32"/>
                                 <RowDefinition Height="32"/>
+                                <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="32"/>
                             </Grid.RowDefinitions>
 
@@ -162,14 +163,26 @@
                             <TextBox x:Name="GlobalPreAdhanBox" Grid.Column="1" Width="70" HorizontalAlignment="Left" Margin="0,2"/>
 
                             <TextBlock x:Name="ReminderSoundLabel" Text="Reminder Sound" Grid.Row="1" VerticalAlignment="Center"/>
-                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
-                                <CheckBox x:Name="PreAdhanSoundCheck" Content="Play sound" VerticalAlignment="Center"/>
-                                <TextBox x:Name="PreAdhanSoundFileBox" Width="210" Margin="10,2,4,2"/>
-                                <Button Content="..." Padding="8,2" Click="BrowsePreAdhanSound_Click"/>
-                                <Button x:Name="TestPreAdhanBtn" Content="Test" Padding="8,2" Margin="4,0,0,0" Click="TestPreAdhanSound_Click"/>
+                            <Grid Grid.Row="1" Grid.Column="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <CheckBox x:Name="PreAdhanSoundCheck" Content="Play sound" VerticalAlignment="Center"/>
+                                    <ComboBox x:Name="PreAdhanSoundBox" Width="190" Margin="10,0,0,0" VerticalAlignment="Center" SelectionChanged="SoundPicker_SelectionChanged"/>
+                                    <Button x:Name="TestPreAdhanBtn" Content="Test" Padding="8,2" Margin="8,0,0,0" Click="TestPreAdhanSound_Click"/>
+                                    <Button x:Name="StopPreAdhanBtn" Content="Stop" Padding="8,2" Margin="4,0,0,0" Click="StopTestSound_Click"/>
+                                </StackPanel>
+                                <TextBlock x:Name="PreAdhanSoundStatus" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+
+                            <StackPanel x:Name="PreAdhanCustomFilePanel" Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,2" Visibility="Collapsed">
+                                <TextBox x:Name="PreAdhanSoundFileBox" Width="260" FlowDirection="LeftToRight"/>
+                                <Button Content="..." Padding="8,2" Margin="4,0,0,0" Click="BrowsePreAdhanSound_Click"/>
                             </StackPanel>
 
-                            <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
+                            <StackPanel Grid.Row="3" Grid.Column="1" Orientation="Horizontal">
                                 <CheckBox x:Name="RepeatPreAdhanCheck" Content="Loop sound until dismissed" VerticalAlignment="Center" Margin="0,0,16,0"/>
                                 <CheckBox x:Name="PreAdhanToastCheck" Content="Show Windows toast notification" VerticalAlignment="Center"/>
                             </StackPanel>
@@ -190,18 +203,33 @@
                             </Grid.RowDefinitions>
 
                             <TextBlock x:Name="AdhanVoiceLabel" Text="Adhan Voice" VerticalAlignment="Center"/>
-                            <ComboBox x:Name="AdhanSoundBox" Grid.Column="1" Width="220" HorizontalAlignment="Left" Margin="0,2"/>
+                            <Grid Grid.Column="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <ComboBox x:Name="AdhanSoundBox" Width="210" VerticalAlignment="Center" Margin="0,2"/>
+                                    <Button x:Name="TestAdhanVoiceBtn" Content="Test" Padding="8,2" Margin="8,0,0,0" Click="TestAdhanVoice_Click"/>
+                                    <Button x:Name="StopAdhanVoiceBtn" Content="Stop" Padding="8,2" Margin="4,0,0,0" Click="StopTestSound_Click"/>
+                                </StackPanel>
+                                <TextBlock x:Name="AdhanSoundStatus" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
 
                             <TextBlock x:Name="CustomStdLabel" Text="Custom Standard File" Grid.Row="1" VerticalAlignment="Center"/>
                             <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
-                                <TextBox x:Name="CustomAdhanBox" Width="280" Margin="0,2,4,2"/>
+                                <TextBox x:Name="CustomAdhanBox" Width="240" Margin="0,2,4,2" FlowDirection="LeftToRight"/>
                                 <Button x:Name="BrowseStdBtn" Content="Browse..." Padding="8,2" Click="BrowseCustomAdhan_Click"/>
+                                <Button x:Name="TestCustomStdBtn" Content="Test" Padding="8,2" Margin="8,0,0,0" Click="TestCustomStdAdhan_Click"/>
+                                <Button x:Name="StopCustomStdBtn" Content="Stop" Padding="8,2" Margin="4,0,0,0" Click="StopTestSound_Click"/>
                             </StackPanel>
 
                             <TextBlock x:Name="CustomFajrLabel" Text="Custom Fajr File" Grid.Row="2" VerticalAlignment="Center"/>
                             <StackPanel Grid.Row="2" Grid.Column="1" Orientation="Horizontal">
-                                <TextBox x:Name="CustomFajrAdhanBox" Width="280" Margin="0,2,4,2"/>
+                                <TextBox x:Name="CustomFajrAdhanBox" Width="240" Margin="0,2,4,2" FlowDirection="LeftToRight"/>
                                 <Button x:Name="BrowseFajrBtn" Content="Browse..." Padding="8,2" Click="BrowseCustomFajrAdhan_Click"/>
+                                <Button x:Name="TestCustomFajrBtn" Content="Test" Padding="8,2" Margin="8,0,0,0" Click="TestCustomFajrAdhan_Click"/>
+                                <Button x:Name="StopCustomFajrBtn" Content="Stop" Padding="8,2" Margin="4,0,0,0" Click="StopTestSound_Click"/>
                             </StackPanel>
 
                             <CheckBox x:Name="AdhanToastCheck" Grid.Row="3" Grid.Column="1" Content="Show Windows toast notification when Adhan enters" VerticalAlignment="Center"/>
@@ -219,6 +247,7 @@
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="32"/>
                                 <RowDefinition Height="32"/>
+                                <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="32"/>
                             </Grid.RowDefinitions>
 
@@ -229,14 +258,26 @@
                             </StackPanel>
 
                             <TextBlock x:Name="IqamahSoundLabel" Text="Iqamah Sound File" Grid.Row="1" VerticalAlignment="Center"/>
-                            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal">
-                                <CheckBox x:Name="IqamahSoundCheck" Content="Play at Iqamah" VerticalAlignment="Center"/>
-                                <TextBox x:Name="IqamahSoundFileBox" Width="210" Margin="10,2,4,2"/>
-                                <Button Content="..." Padding="8,2" Click="BrowseIqamahSound_Click"/>
-                                <Button x:Name="TestIqamahBtn" Content="Test" Padding="8,2" Margin="4,0,0,0" Click="TestIqamahSound_Click"/>
+                            <Grid Grid.Row="1" Grid.Column="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Orientation="Horizontal">
+                                    <CheckBox x:Name="IqamahSoundCheck" Content="Play at Iqamah" VerticalAlignment="Center"/>
+                                    <ComboBox x:Name="IqamahSoundBox" Width="190" Margin="10,0,0,0" VerticalAlignment="Center" SelectionChanged="SoundPicker_SelectionChanged"/>
+                                    <Button x:Name="TestIqamahBtn" Content="Test" Padding="8,2" Margin="8,0,0,0" Click="TestIqamahSound_Click"/>
+                                    <Button x:Name="StopIqamahBtn" Content="Stop" Padding="8,2" Margin="4,0,0,0" Click="StopTestSound_Click"/>
+                                </StackPanel>
+                                <TextBlock x:Name="IqamahSoundStatus" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
+                            </Grid>
+
+                            <StackPanel x:Name="IqamahCustomFilePanel" Grid.Row="2" Grid.Column="1" Orientation="Horizontal" Margin="0,2" Visibility="Collapsed">
+                                <TextBox x:Name="IqamahSoundFileBox" Width="260" FlowDirection="LeftToRight"/>
+                                <Button Content="..." Padding="8,2" Margin="4,0,0,0" Click="BrowseIqamahSound_Click"/>
                             </StackPanel>
 
-                            <CheckBox x:Name="IqamahToastCheck" Grid.Row="2" Grid.Column="1" Content="Show Windows toast notifications for Pre-Iqamah &amp; Iqamah" VerticalAlignment="Center"/>
+                            <CheckBox x:Name="IqamahToastCheck" Grid.Row="3" Grid.Column="1" Content="Show Windows toast notifications for Pre-Iqamah &amp; Iqamah" VerticalAlignment="Center"/>
                         </Grid>
 
                         <TextBlock x:Name="PerPrayerHeaderText" Text="Per-Prayer Iqamah &amp; Reminder Customization" FontWeight="SemiBold" Margin="0,4,0,6"/>
@@ -337,14 +378,28 @@
                             <Slider x:Name="RadiusSlider" Grid.Row="3" Grid.Column="1" Minimum="0" Maximum="20" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center"/>
                             <TextBlock Grid.Row="3" Grid.Column="2" Text="{Binding ElementName=RadiusSlider, Path=Value, StringFormat={}{0:0} px}" VerticalAlignment="Center" Margin="8,0,0,0"/>
 
-                            <TextBlock x:Name="PreAdhanColorLabel" Text="Pre-Adhan Color (Hex)" Grid.Row="4" VerticalAlignment="Center"/>
-                            <TextBox x:Name="PreAdhanColorBox" Grid.Row="4" Grid.Column="1" Width="130" HorizontalAlignment="Left" Margin="0,2" FlowDirection="LeftToRight"/>
+                            <TextBlock x:Name="PreAdhanColorLabel" Text="Pre-Adhan Color" Grid.Row="4" VerticalAlignment="Center"/>
+                            <Button x:Name="PreAdhanColorSwatch" Grid.Row="4" Grid.Column="1" Width="110" Height="27" HorizontalAlignment="Left" Margin="0,2" Click="PickPreAdhanColor_Click" Cursor="Hand">
+                                <Border x:Name="PreAdhanSwatchBorder" CornerRadius="4" Padding="6,3" Background="#FFD97706">
+                                    <TextBlock x:Name="PreAdhanSwatchText" Text="#FFD97706" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"/>
+                                </Border>
+                            </Button>
 
-                            <TextBlock x:Name="IqamahColorLabel" Text="Iqamah Color (Hex)" Grid.Row="5" VerticalAlignment="Center"/>
-                            <TextBox x:Name="IqamahColorBox" Grid.Row="5" Grid.Column="1" Width="130" HorizontalAlignment="Left" Margin="0,2" FlowDirection="LeftToRight"/>
+                            <TextBlock x:Name="IqamahColorLabel" Text="Iqamah Color" Grid.Row="5" VerticalAlignment="Center"/>
+                            <Button x:Name="IqamahColorSwatch" Grid.Row="5" Grid.Column="1" Width="110" Height="27" HorizontalAlignment="Left" Margin="0,2" Click="PickIqamahColor_Click" Cursor="Hand">
+                                <Border x:Name="IqamahSwatchBorder" CornerRadius="4" Padding="6,3" Background="#FF059669">
+                                    <TextBlock x:Name="IqamahSwatchText" Text="#FF059669" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"/>
+                                </Border>
+                            </Button>
 
-                            <TextBlock x:Name="PreIqamahColorLabel" Text="Pre-Iqamah Color (Hex)" Grid.Row="6" VerticalAlignment="Center"/>
-                            <TextBox x:Name="PreIqamahColorBox" Grid.Row="6" Grid.Column="1" Width="130" HorizontalAlignment="Left" Margin="0,2" FlowDirection="LeftToRight"/>
+                            <TextBlock x:Name="PreIqamahColorLabel" Text="Pre-Iqamah Color" Grid.Row="6" VerticalAlignment="Center"/>
+                            <Button x:Name="PreIqamahColorSwatch" Grid.Row="6" Grid.Column="1" Width="110" Height="27" HorizontalAlignment="Left" Margin="0,2" Click="PickPreIqamahColor_Click" Cursor="Hand">
+                                <Border x:Name="PreIqamahSwatchBorder" CornerRadius="4" Padding="6,3" Background="#FFDC2626">
+                                    <TextBlock x:Name="PreIqamahSwatchText" Text="#FFDC2626" FontFamily="Consolas" FontSize="11" FlowDirection="LeftToRight"/>
+                                </Border>
+                            </Button>
+
+                            <Button x:Name="ResetColorsBtn" Grid.Row="7" Grid.Column="1" HorizontalAlignment="Left" Margin="0,10,0,0" Padding="10,3" Click="ResetColors_Click"/>
                         </Grid>
                     </StackPanel>
                 </ScrollViewer>
