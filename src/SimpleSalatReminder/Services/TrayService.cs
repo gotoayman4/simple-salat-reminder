@@ -19,6 +19,7 @@ public sealed class TrayService : IDisposable
     private readonly System.Windows.Forms.ToolStripMenuItem _resetPosItem;
     private readonly System.Windows.Forms.ToolStripMenuItem _dismissItem;
     private readonly System.Windows.Forms.ToolStripMenuItem _refreshItem;
+    private readonly System.Windows.Forms.ToolStripMenuItem _updateItem;
     private readonly System.Windows.Forms.ToolStripMenuItem _settingsItem;
     private readonly System.Windows.Forms.ToolStripMenuItem _quitItem;
     private string _lastBadgeKey = string.Empty;
@@ -30,6 +31,8 @@ public sealed class TrayService : IDisposable
     public event Action? RefreshRequested;
     public event Action? DismissRequested;
     public event Action? ExitRequested;
+    public event Action? UpdateCheckRequested;
+    public event Action? BalloonClicked;
 
     public TrayService()
     {
@@ -39,6 +42,7 @@ public sealed class TrayService : IDisposable
         _resetPosItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Tray.ResetPos"), null, (_, _) => ResetPillPositionRequested?.Invoke());
         _dismissItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Tray.Dismiss"), null, (_, _) => DismissRequested?.Invoke());
         _refreshItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Common.Refresh"), null, (_, _) => RefreshRequested?.Invoke());
+        _updateItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Tray.CheckUpdates"), null, (_, _) => UpdateCheckRequested?.Invoke());
         _settingsItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Common.Settings"), null, (_, _) => OpenSettingsRequested?.Invoke());
         _quitItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Common.Quit"), null, (_, _) => ExitRequested?.Invoke());
 
@@ -48,6 +52,7 @@ public sealed class TrayService : IDisposable
         menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
         menu.Items.Add(_dismissItem);
         menu.Items.Add(_refreshItem);
+        menu.Items.Add(_updateItem);
         menu.Items.Add(_settingsItem);
         menu.Items.Add(new System.Windows.Forms.ToolStripSeparator());
         menu.Items.Add(_quitItem);
@@ -67,6 +72,8 @@ public sealed class TrayService : IDisposable
             }
         };
 
+        _notifyIcon.BalloonTipClicked += (_, _) => BalloonClicked?.Invoke();
+
         UpdateIcon("--", Color.FromArgb(45, 55, 72));
     }
 
@@ -80,6 +87,7 @@ public sealed class TrayService : IDisposable
         _resetPosItem.Text = LocalizationService.Get("Tray.ResetPos", lang);
         _dismissItem.Text = LocalizationService.Get("Tray.Dismiss", lang);
         _refreshItem.Text = LocalizationService.Get("Common.Refresh", lang);
+        _updateItem.Text = LocalizationService.Get("Tray.CheckUpdates", lang);
         _settingsItem.Text = LocalizationService.Get("Common.Settings", lang);
         _quitItem.Text = LocalizationService.Get("Common.Quit", lang);
         _dismissItem.Enabled = isAudioPlaying || snapshot.IsAlertActive;
@@ -168,6 +176,12 @@ public sealed class TrayService : IDisposable
     {
         var mc = AppHelpers.ParseColor(hex, System.Windows.Media.Color.FromRgb(fallback.R, fallback.G, fallback.B));
         return Color.FromArgb(mc.A, mc.R, mc.G, mc.B);
+    }
+
+    /// <summary>Shows a tray balloon tip (update prompts). Call from the UI thread.</summary>
+    public void ShowBalloon(string title, string message)
+    {
+        _notifyIcon.ShowBalloonTip(15, title, message, System.Windows.Forms.ToolTipIcon.Info);
     }
 
     public void Dispose()

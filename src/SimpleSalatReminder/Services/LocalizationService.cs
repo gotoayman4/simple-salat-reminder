@@ -68,6 +68,16 @@ public static class LocalizationService
         ["Pill.Loading"] = "Loading...",
         ["Pill.Setup"] = "Setup",
 
+        // Updates
+        ["Tray.CheckUpdates"] = "Check for Updates...",
+        ["Update.Title"] = "Simple Salat Reminder Update",
+        ["Update.Checking"] = "Checking for updates...",
+        ["Update.UpToDate"] = "You are running the latest version.",
+        ["Update.Available"] = "Version {0} is available. Click here to download it.",
+        ["Update.Downloading"] = "Downloading version {0}...",
+        ["Update.Ready"] = "Version {0} downloaded. Click here to restart and install it.",
+        ["Update.Failed"] = "Update check failed: {0}",
+
         // Flyout
         ["Flyout.Next"] = "Next",
         ["Flyout.IqamahHeader"] = "Iqamah",
@@ -222,6 +232,16 @@ public static class LocalizationService
         ["Pill.Iqamah"] = "الإقامة",
         ["Pill.Loading"] = "جاري التحميل...",
         ["Pill.Setup"] = "الإعداد",
+
+        // Updates
+        ["Tray.CheckUpdates"] = "التحقق من وجود تحديثات...",
+        ["Update.Title"] = "تحديث مذكّر أوقات الصلاة",
+        ["Update.Checking"] = "جاري التحقق من وجود تحديثات...",
+        ["Update.UpToDate"] = "أنت تستخدم الإصدار الأحدث بالفعل.",
+        ["Update.Available"] = "الإصدار {0} متاح. انقر هنا لتحميله.",
+        ["Update.Downloading"] = "جاري تحميل الإصدار {0}...",
+        ["Update.Ready"] = "تم تحميل الإصدار {0}. انقر هنا لإعادة التشغيل وتثبيته.",
+        ["Update.Failed"] = "فشل التحقق من التحديثات: {0}",
 
         ["Flyout.Next"] = "الصلاة القادمة",
         ["Flyout.IqamahHeader"] = "الإقامة",
