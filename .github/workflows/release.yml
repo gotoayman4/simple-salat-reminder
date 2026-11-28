@@ -1,14 +1,16 @@
 # Release pipeline for Simple Salat Reminder.
 #
-# - Push to main: build + test gate, then produce the installer (Velopack setup.exe)
-#   and update packages as downloadable workflow artifacts.
+# - Push to main / workflow_dispatch: build + test gate, then produce the installer
+#   (Velopack setup.exe) and update packages as downloadable workflow artifacts.
 # - Push tag v*.*.* (tag MUST equal 'v' + <Version> in the csproj): everything above,
 #   plus a GitHub Release marked latest — this release is the app's update feed.
+#   Only the newest release is retained: every older release is deleted (with its
+#   tag) when a new release is deployed (owner decision, 2026-11-28). The previous
+#   release's full package is downloaded first so vpk can build delta updates.
 #
 # Architecture follows the steering repo's electron-auto-update skill, ported to
 # Velopack: GitHub Releases is the only update feed (Netlify is landing page only),
-# no token ships in the app, one version per release, never reuse a version,
-# keep current + previous stable releases.
+# no token ships in the app, one version per release, never reuse a version.
 
 name: Release
 
@@ -93,12 +95,37 @@ jobs:
       - name: Restore vpk tool
         run: dotnet tool restore
 
+      - name: Fetch previous release package for delta generation
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $latest = gh release list --limit 1 --json tagName --jq '.[0].tagName'
+          if (-not $latest) { Write-Host "No previous release; this release ships a full package only."; exit 0 }
+          if ($latest -eq $env:GITHUB_REF_NAME) { Write-Host "Previous release carries this tag; skipping delta base."; exit 0 }
+          Write-Host "Downloading previous release $latest full package as the delta base."
+          gh release download $latest --pattern 'SimpleSalatReminder-*-full.nupkg' --dir Releases --clobber
+
       - name: Pack installer + update packages
         shell: pwsh
         run: dotnet vpk pack -u SimpleSalatReminder -v $env:VERSION -p publish -e SimpleSalatReminder.exe --icon src/app.ico --packTitle "Simple Salat Reminder"
 
-      - name: Upload installer artifact (branch builds)
-        if: startsWith(github.ref, 'refs/heads/')
+      - name: Verify packed outputs
+        shell: pwsh
+        run: |
+          $required = @(
+            'SimpleSalatReminder-win-Setup.exe',
+            "SimpleSalatReminder-$env:VERSION-full.nupkg",
+            'releases.win.json',
+            'assets.win.json'
+          )
+          foreach ($name in $required) {
+            if (-not (Test-Path "Releases/$name")) { throw "Missing packed output: Releases/$name" }
+          }
+          Get-ChildItem Releases -File | ForEach-Object { Write-Host "packed: $($_.Name)" }
+
+      - name: Upload installer artifact (every run)
         uses: actions/upload-artifact@v4
         with:
           name: SimpleSalatReminder-${{ steps.ver.outputs.version }}-installer
@@ -111,24 +138,29 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: pwsh
         run: |
-          $files = Get-ChildItem Releases -File | ForEach-Object { $_.FullName }
-          gh release create $env:GITHUB_REF_NAME @files `
+          gh release create $env:GITHUB_REF_NAME `
             --title "Simple Salat Reminder $env:VERSION" `
             --notes-file release-notes.md --latest
+          Get-ChildItem Releases -File | ForEach-Object {
+            gh release upload $env:GITHUB_REF_NAME $_.FullName --clobber
+          }
+          $packed = (Get-ChildItem Releases -File).Count
+          $uploaded = gh release view $env:GITHUB_REF_NAME --json assets --jq '.assets | length'
+          if ([int]$uploaded -lt $packed) {
+            throw "Release has $uploaded assets but $packed files were packed."
+          }
+          Write-Host "Release published with $uploaded assets."
 
-      - name: Prune old stable releases (keep current + previous)
+      - name: Keep only the latest release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: pwsh
         run: |
-          $releases = gh release list --limit 100 --json tagName,isLatest,isPrerelease | ConvertFrom-Json
-          $stable = $releases | Where-Object { -not $_.isPrerelease } |
-            Sort-Object { [version]($_.tagName.TrimStart('v')) } -Descending
-          if ($stable.Count -gt 2) {
-            $stale = $stable | Select-Object -Skip 2
-            foreach ($r in $stale) {
-              Write-Host "Deleting stale release $($r.tagName)"
-              gh release delete $r.tagName --yes --cleanup-tag
-            }
+          $others = gh release list --limit 100 --json tagName --jq '.[].tagName' |
+            Where-Object { $_ -ne $env:GITHUB_REF_NAME }
+          if (-not $others) { Write-Host "No previous releases to delete."; exit 0 }
+          foreach ($tag in $others) {
+            Write-Host "Deleting previous release $tag (retention policy: latest only)."
+            gh release delete $tag --yes --cleanup-tag
           }
