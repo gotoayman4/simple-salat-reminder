@@ -10,7 +10,7 @@
     <ApplicationIcon>..\app.ico</ApplicationIcon>
     <AssemblyName>SimpleSalatReminder</AssemblyName>
     <RootNamespace>SimpleSalatReminder</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <Product>Simple Salat Reminder</Product>
   </PropertyGroup>
 

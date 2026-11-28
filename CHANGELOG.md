@@ -5,6 +5,14 @@ All notable changes to Simple Salat Reminder are documented here. Format follows
 workflow refuses to publish a version that has no entry here, and a version is
 never reused once released.
 
+## [0.2.1] - 2026-11-28
+
+### Changed
+- Auto-update flow streamlined after the first live update: newer versions now download automatically in the background and the user sees a single notification — click it to install and restart now, or the update simply applies the next time the app exits.
+
+### Added
+- Regression tests locking in that installs and updates never erase user settings (Roaming data location, settings roundtrip with custom Iqamah minutes, older-settings merge).
+
 ## [0.2.0] - 2026-11-28
 
 ### Added

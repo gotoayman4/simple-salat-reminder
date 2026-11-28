@@ -5,11 +5,14 @@ namespace SimpleSalatReminder.Services;
 
 /// <summary>
 /// Velopack-based auto-updater against the public GitHub Releases feed.
-/// Architecture ported from the steering repo's electron-auto-update skill:
-/// GitHub Releases is the only update feed, no token ships in the app, and
-/// updates are consent-first — a download only starts after the user accepts
-/// a prompt, and an install never interrupts a running session (it applies
-/// on explicit restart or on quit).
+/// GitHub Releases is the only update feed and no token ships in the app.
+/// Checks are silent (~30 s after startup, then 4-hourly); when a newer
+/// release is found it is downloaded automatically in the background and the
+/// user sees exactly one notification — click the tray balloon to install and
+/// restart now, or the update is simply applied the next time the app exits.
+/// An install never interrupts a running session.
+/// Owner decision 2026-11-28 (after the first live update showed three
+/// prompts): the download is automatic, consent applies to the install only.
 /// </summary>
 public sealed class UpdateService : IDisposable
 {
@@ -20,19 +23,14 @@ public sealed class UpdateService : IDisposable
 
     private readonly UpdateManager _manager;
     private System.Threading.Timer? _recheckTimer;
-    private UpdateInfo? _currentUpdate;
     private UpdateInfo? _downloadedUpdate;
     private int _busy;
 
-    /// <summary>An update is available on the feed (version string). Raised from a background thread.</summary>
-    public event Action<string>? UpdateFound;
-    /// <summary>Download progress changed, 0-100.</summary>
-    public event Action<int>? DownloadProgress;
-    /// <summary>The accepted update finished downloading (version string).</summary>
+    /// <summary>An update finished downloading and is ready to install (version string). Raised from a background thread.</summary>
     public event Action<string>? UpdateDownloaded;
     /// <summary>A user-initiated check found nothing newer.</summary>
     public event Action? UpToDate;
-    /// <summary>A check or download failed (error message).</summary>
+    /// <summary>A user-initiated check or download failed (error message).</summary>
     public event Action<string>? CheckFailed;
 
     public UpdateService()
@@ -46,72 +44,66 @@ public sealed class UpdateService : IDisposable
     /// <summary>An update has been downloaded and will be applied on quit or explicit restart.</summary>
     public bool HasPendingInstall => _downloadedUpdate is not null;
 
-    /// <summary>Checks now (user-initiated) and reports every outcome, including no-update and errors.</summary>
-    public async Task CheckNowAsync()
+    /// <summary>
+    /// User-initiated check: finds an update, downloads it automatically, and
+    /// reports every outcome (ready / up-to-date / failed) as a single balloon.
+    /// </summary>
+    public Task CheckNowAsync() => CheckAndDownloadAsync(silent: false);
+
+    /// <summary>
+    /// Schedules a silent background check shortly after startup, then every few
+    /// hours. Updates are downloaded automatically; the ready-to-install prompt
+    /// is the only surfaced outcome, and all errors stay invisible (the next
+    /// periodic cycle retries).
+    /// </summary>
+    public void StartPeriodicChecks()
+    {
+        if (!IsInstalled || _recheckTimer is not null) return;
+        _recheckTimer = new System.Threading.Timer(
+            _ => _ = CheckAndDownloadAsync(silent: true), null, FirstCheckDelay, RecheckInterval);
+    }
+
+    private async Task CheckAndDownloadAsync(bool silent)
     {
         if (!IsInstalled || Interlocked.Exchange(ref _busy, 1) == 1) return;
         try
         {
             var info = await _manager.CheckForUpdatesAsync();
-            _currentUpdate = info is { IsDowngrade: false } ? info : null;
-            if (_currentUpdate is null) UpToDate?.Invoke();
-            else UpdateFound?.Invoke(_currentUpdate.TargetFullRelease.Version.ToString());
-        }
-        catch (Exception ex)
-        {
-            CheckFailed?.Invoke(ex.Message);
-        }
-        finally
-        {
-            Interlocked.Exchange(ref _busy, 0);
-        }
-    }
+            var update = info is { IsDowngrade: false } ? info : null;
+            if (update is null)
+            {
+                if (!silent) UpToDate?.Invoke();
+                return;
+            }
 
-    /// <summary>
-    /// Schedules a silent background check shortly after startup, then every few hours.
-    /// Silent checks never surface errors or no-update results — only real updates.
-    /// </summary>
-    public void StartPeriodicChecks()
-    {
-        if (!IsInstalled || _recheckTimer is not null) return;
-        _recheckTimer = new System.Threading.Timer(async _ =>
-        {
-            if (!IsInstalled || Interlocked.Exchange(ref _busy, 1) == 1) return;
+            var version = update.TargetFullRelease.Version.ToString();
+
+            // Already downloaded? A silent check stays quiet (no repeat prompts
+            // every 4 hours); a manual check reminds the user it is waiting to be
+            // installed, without downloading again.
+            if (_downloadedUpdate is not null &&
+                _downloadedUpdate.TargetFullRelease.Version == update.TargetFullRelease.Version)
+            {
+                if (!silent) UpdateDownloaded?.Invoke(version);
+                return;
+            }
+
             try
             {
-                var info = await _manager.CheckForUpdatesAsync();
-                _currentUpdate = info is { IsDowngrade: false } ? info : null;
-                if (_currentUpdate is not null)
-                {
-                    UpdateFound?.Invoke(_currentUpdate.TargetFullRelease.Version.ToString());
-                }
+                await _manager.DownloadUpdatesAsync(update);
+                _downloadedUpdate = update;
+                UpdateDownloaded?.Invoke(version);
             }
-            catch
+            catch (Exception ex)
             {
-                // Silent check failures are intentionally invisible to the user.
+                // Silent failures are retried on the next periodic check;
+                // a user-initiated check reports the failure.
+                if (!silent) CheckFailed?.Invoke(ex.Message);
             }
-            finally
-            {
-                Interlocked.Exchange(ref _busy, 0);
-            }
-        }, null, FirstCheckDelay, RecheckInterval);
-    }
-
-    /// <summary>Downloads the update the user accepted. Progress 0-100 is reported via <see cref="DownloadProgress"/>.</summary>
-    public async Task DownloadCurrentUpdateAsync()
-    {
-        if (!IsInstalled || Interlocked.Exchange(ref _busy, 1) == 1) return;
-        try
-        {
-            var info = _currentUpdate;
-            if (info is null) return;
-            await _manager.DownloadUpdatesAsync(info, pct => DownloadProgress?.Invoke(pct));
-            _downloadedUpdate = info;
-            UpdateDownloaded?.Invoke(info.TargetFullRelease.Version.ToString());
         }
         catch (Exception ex)
         {
-            CheckFailed?.Invoke(ex.Message);
+            if (!silent) CheckFailed?.Invoke(ex.Message);
         }
         finally
         {
@@ -119,7 +111,7 @@ public sealed class UpdateService : IDisposable
         }
     }
 
-    /// <summary>Applies the downloaded update and restarts the app (user clicked 'restart now').</summary>
+    /// <summary>Applies the downloaded update and restarts the app (user clicked the install balloon).</summary>
     public void ApplyPendingUpdateAndRestart()
     {
         if (!IsInstalled || _downloadedUpdate is not { } update) return;

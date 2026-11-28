@@ -15,7 +15,6 @@ public partial class App : System.Windows.Application
     private PrayersFlyoutWindow? _flyout;
     private SettingsWindow? _settingsWindow;
     private UpdateService? _updateService;
-    private string? _updateFoundVersion;
     private bool _updateReadyToRestart;
 
     protected override async void OnStartup(StartupEventArgs e)
@@ -79,7 +78,6 @@ public partial class App : System.Windows.Application
         ToastService.ShowPanelRequested += () => Dispatcher.Invoke(ToggleFlyout);
 
         _updateService = new UpdateService();
-        _updateService.UpdateFound += v => Dispatcher.Invoke(() => OnUpdateFound(v));
         _updateService.UpdateDownloaded += v => Dispatcher.Invoke(() => OnUpdateDownloaded(v));
         _updateService.UpToDate += () => Dispatcher.Invoke(() => _tray?.ShowBalloon(
             LocalizationService.Get("Update.Title"), LocalizationService.Get("Update.UpToDate")));
@@ -196,21 +194,14 @@ public partial class App : System.Windows.Application
         if (_tray is null || _updateService is null) return;
         if (!_updateService.IsInstalled) return;
 
-        _tray.ShowBalloon(LocalizationService.Get("Update.Title"), LocalizationService.Get("Update.Checking"));
+        // One balloon per check: the outcome (ready / up-to-date / failed)
+        // arrives on its own — no intermediate "checking" prompt.
         _ = _updateService.CheckNowAsync();
     }
 
-    private void OnUpdateFound(string version)
-    {
-        _updateFoundVersion = version;
-        _updateReadyToRestart = false;
-        _tray?.ShowBalloon(LocalizationService.Get("Update.Title"),
-            string.Format(LocalizationService.Get("Update.Available"), version));
-    }
-
+    /// <summary>The single update notification: the download is already done; installing is the user's call.</summary>
     private void OnUpdateDownloaded(string version)
     {
-        _updateFoundVersion = null;
         _updateReadyToRestart = true;
         _tray?.ShowBalloon(LocalizationService.Get("Update.Title"),
             string.Format(LocalizationService.Get("Update.Ready"), version));
@@ -219,27 +210,16 @@ public partial class App : System.Windows.Application
     private void OnUpdateBalloonClicked()
     {
         if (_tray is null || _updateService is null) return;
+        if (!_updateReadyToRestart) return;
 
-        if (_updateReadyToRestart)
+        _updateReadyToRestart = false;
+        try
         {
-            _updateReadyToRestart = false;
-            try
-            {
-                _updateService.ApplyPendingUpdateAndRestart();
-            }
-            catch
-            {
-                // keep the app running if the apply fails
-            }
-            return;
+            _updateService.ApplyPendingUpdateAndRestart();
         }
-
-        if (_updateFoundVersion is string version)
+        catch
         {
-            _updateFoundVersion = null;
-            _tray.ShowBalloon(LocalizationService.Get("Update.Title"),
-                string.Format(LocalizationService.Get("Update.Downloading"), version));
-            _ = _updateService.DownloadCurrentUpdateAsync();
+            // keep the app running if the apply fails
         }
     }
 }

@@ -71,11 +71,8 @@ public static class LocalizationService
         // Updates
         ["Tray.CheckUpdates"] = "Check for Updates...",
         ["Update.Title"] = "Simple Salat Reminder Update",
-        ["Update.Checking"] = "Checking for updates...",
         ["Update.UpToDate"] = "You are running the latest version.",
-        ["Update.Available"] = "Version {0} is available. Click here to download it.",
-        ["Update.Downloading"] = "Downloading version {0}...",
-        ["Update.Ready"] = "Version {0} downloaded. Click here to restart and install it.",
+        ["Update.Ready"] = "Version {0} is ready. Click to install and restart now — or it will be installed the next time you exit the app.",
         ["Update.Failed"] = "Update check failed: {0}",
 
         // Flyout
@@ -242,11 +239,8 @@ public static class LocalizationService
         // Updates
         ["Tray.CheckUpdates"] = "التحقق من وجود تحديثات...",
         ["Update.Title"] = "تحديث مذكّر أوقات الصلاة",
-        ["Update.Checking"] = "جاري التحقق من وجود تحديثات...",
         ["Update.UpToDate"] = "أنت تستخدم الإصدار الأحدث بالفعل.",
-        ["Update.Available"] = "الإصدار {0} متاح. انقر هنا لتحميله.",
-        ["Update.Downloading"] = "جاري تحميل الإصدار {0}...",
-        ["Update.Ready"] = "تم تحميل الإصدار {0}. انقر هنا لإعادة التشغيل وتثبيته.",
+        ["Update.Ready"] = "الإصدار {0} جاهز. انقر للتثبيت وإعادة التشغيل الآن — أو سيُثبَّت عند الخروج من التطبيق.",
         ["Update.Failed"] = "فشل التحقق من التحديثات: {0}",
 
         ["Flyout.Next"] = "الصلاة القادمة",
