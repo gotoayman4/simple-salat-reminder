@@ -9,10 +9,10 @@ A lightweight Windows 10/11 desktop prayer times, Adhan, and **Iqamah (الإق�
 
 ## Download & Install
 
-- **Website:** https://simple-salat-reminder.netlify.app (bilingual EN/AR landing page)
-- **Installer:** [GitHub Releases](https://github.com/gotoayman4/simple-salat-reminder/releases/latest) — per-user install for Windows 10/11 (64-bit), .NET runtime bundled, **no administrator rights needed**.
+- **Website:** https://simple-salat-reminder.netlify.app (bilingual EN/AR landing page showing the latest version, with a direct download button)
+- **Installer:** the website's Download button serves the newest installer directly (it redirects to the current GitHub release asset — no GitHub page visit needed), or [GitHub Releases](https://github.com/gotoayman4/simple-salat-reminder/releases/latest). Per-user install for Windows 10/11 (64-bit), .NET runtime bundled, **no administrator rights needed**.
 - **Auto-update:** the app silently checks GitHub Releases after launch and every few hours; downloads and installs happen only with your consent — applied when you quit or explicitly restart, never forced.
-- **Releases are cut by CI:** pushing a tag `v*.*.*` matching the csproj `<Version>` builds the installer, publishes the release (which is also the update feed), and keeps the two newest stable releases. Pushes to `main` produce installer artifacts on the workflow run.
+- **Releases are cut by CI:** pushing a tag `v*.*.*` matching the csproj `<Version>` builds the installer, publishes the release (which is also the update feed), and deletes every older release — only the newest release is kept. Pushes to `main` produce installer artifacts on the workflow run.
 
 ## Quick Start
 

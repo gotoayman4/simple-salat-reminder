@@ -7,7 +7,7 @@
   <meta name="description" content="A lightweight Windows prayer times, Adhan and Iqamah reminder app. Bilingual English/Arabic, tray badge and floating pill, four-stage reminders, per-user install with no admin rights.">
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="css/styles.css">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'self'">
 </head>
 <body>
   <header class="nav">
@@ -22,7 +22,7 @@
         <a href="#privacy" data-i18n="navPrivacy">Privacy</a>
         <a href="#faq" data-i18n="navFaq">FAQ</a>
         <a class="github-link" href="https://github.com/gotoayman4/simple-salat-reminder" target="_blank" rel="noopener" aria-label="GitHub">GitHub</a>
-        <a class="btn btn-small btn-primary" href="https://github.com/gotoayman4/simple-salat-reminder/releases/latest" target="_blank" rel="noopener" data-i18n="navDownload">Download</a>
+        <a class="btn btn-small btn-primary" href="/download" data-i18n="navDownload">Download</a>
       </nav>
       <button id="langToggle" class="lang-toggle" type="button" aria-label="Switch language">العربية</button>
     </div>
@@ -40,10 +40,10 @@
           <h1 data-i18n="heroTitle">Prayer times, Adhan &amp; Iqamah reminders — quietly in your system tray</h1>
           <p class="lead" data-i18n="heroSubtitle">A lightweight Windows app that reminds you of every prayer in four stages — before Adhan, at Adhan, before Iqamah and at Iqamah — with a tray badge and a small floating pill showing the countdown.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary btn-large" href="https://github.com/gotoayman4/simple-salat-reminder/releases/latest" target="_blank" rel="noopener" data-i18n="heroDownload">Download for Windows</a>
+            <a class="btn btn-primary btn-large" href="/download" data-i18n="heroDownload">Download for Windows</a>
             <a class="btn btn-ghost btn-large" href="https://github.com/gotoayman4/simple-salat-reminder" target="_blank" rel="noopener" data-i18n="heroViewSource">Source on GitHub</a>
           </div>
-          <p class="version-note" data-i18n="heroVersionNote">Version 0.1.0 · Windows 10/11 (64-bit) · .NET runtime included · per-user install, no admin rights</p>
+          <p class="version-note"><span data-i18n="verLabel">Version</span> <span id="latest-version">0.1.0</span><span data-i18n="heroVersionNote"> · Windows 10/11 (64-bit) · .NET runtime included · per-user install, no admin rights</span></p>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <div class="tray-badge">12</div>
@@ -118,7 +118,7 @@
       <div class="container cta-inner">
         <h2 data-i18n="ctaTitle">Ready to try it?</h2>
         <p class="lead" data-i18n="ctaBody">Grab the latest release from the GitHub Releases page.</p>
-        <a class="btn btn-primary btn-large" href="https://github.com/gotoayman4/simple-salat-reminder/releases/latest" target="_blank" rel="noopener" data-i18n="ctaDownload">Download from GitHub Releases</a>
+        <a class="btn btn-primary btn-large" href="/download" data-i18n="ctaDownload">Download the latest version</a>
       </div>
     </section>
   </main>
@@ -131,5 +131,6 @@
   </footer>
 
   <script src="js/lang.js"></script>
+  <script src="js/version.js"></script>
 </body>
 </html>

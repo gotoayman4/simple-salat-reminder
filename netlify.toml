@@ -1,9 +1,16 @@
 # Netlify configuration for the Simple Salat Reminder landing page.
 # The website is a static folder deployed as-is; Netlify hosts the landing page
-# only — installers and the update feed live on GitHub Releases.
+# only — installers and the update feed live on GitHub Releases. The /download
+# redirect serves the latest installer directly (the user never visits GitHub).
 
 [build]
   publish = "website"
+
+[[redirects]]
+  from = "/download"
+  to = "https://github.com/gotoayman4/simple-salat-reminder/releases/latest/download/SimpleSalatReminder-win-Setup.exe"
+  status = 302
+  force = true
 
 [[headers]]
   for = "/*"
@@ -13,4 +20,4 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'self'; form-action 'self'"
+    Content-Security-Policy = "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'self'"
