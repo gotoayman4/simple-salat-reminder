@@ -1,0 +1,858 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Data.Salaat.Fajr" xml:space="preserve">
+    <value>الفجر</value>
+  </data>
+  <data name="Data.Salaat.Dhuhr" xml:space="preserve">
+    <value>الظهر</value>
+  </data>
+  <data name="Data.Salaat.Asr" xml:space="preserve">
+    <value>العصر</value>
+  </data>
+  <data name="Data.Salaat.Maghrib" xml:space="preserve">
+    <value>المغرب</value>
+  </data>
+  <data name="Data.Salaat.Isha" xml:space="preserve">
+    <value>العشاء</value>
+  </data>
+  <data name="UI.Summary.TapToStart" xml:space="preserve">
+    <value>انقر للبدء</value>
+  </data>
+  <data name="UI.Summary.Refreshing" xml:space="preserve">
+    <value>جاري التحديث...</value>
+  </data>
+  <data name="UI.Summary.ErrorOccured" xml:space="preserve">
+    <value>حدث خطأ</value>
+  </data>
+  <data name="UI.Summary.After" xml:space="preserve">
+    <value>بعد</value>
+  </data>
+  <data name="UI.Panel.Refresh" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="UI.Panel.Settings" xml:space="preserve">
+    <value>إعدادات</value>
+  </data>
+  <data name="UI.Panel.CorrespondTo" xml:space="preserve">
+    <value>الموافق لـ</value>
+  </data>
+  <data name="UI.Settings.Confirm" xml:space="preserve">
+    <value>تأكيد</value>
+  </data>
+  <data name="UI.Settings.Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="UI.Settings.ShowCountdown" xml:space="preserve">
+    <value>اظهار العد التنازلي</value>
+  </data>
+  <data name="UI.Settings.ShowCountdownDescription" xml:space="preserve">
+    <value>تحديد ما اذا كان العد التنازلي يظهر جنب وقت الصلاة القادمة على شريط المهام</value>
+  </data>
+  <data name="UI.Settings.ReminderOffset" xml:space="preserve">
+    <value>وقت التنبيه</value>
+  </data>
+  <data name="UI.Settings.ReminderOffsetDescription" xml:space="preserve">
+    <value>عدد الدقائق التي تسبق دخول الوقت ويبدأ عندها الاشعار. القيمة 0 تعني تعطيل الاشعار</value>
+  </data>
+  <data name="UI.Settings.CountryCode" xml:space="preserve">
+    <value>رمز الدولة</value>
+  </data>
+  <data name="UI.Settings.CountryCodeDescription" xml:space="preserve">
+    <value>الرمز مكون من حرفين باللاتينية. (مثال: الرمز DZ يدل على الجزائر)</value>
+  </data>
+  <data name="UI.Settings.ZipCode" xml:space="preserve">
+    <value>الرمز البريدي</value>
+  </data>
+  <data name="UI.Settings.ZipCodeDescription" xml:space="preserve">
+    <value>هذا الرمز يستخدم لتحديد المدينة ويختلف شكله من بلد لآخر</value>
+  </data>
+  <data name="UI.Settings.Method" xml:space="preserve">
+    <value>طريقة الحساب</value>
+  </data>
+  <data name="UI.Settings.MethodDescription" xml:space="preserve">
+    <value>طريقة حساب الوقت باستخدام خطوط الطول والعرض وميل الشمس ومعطيات أخرى</value>
+  </data>
+  <data name="Data.AppName" xml:space="preserve">
+    <value>أوقات الصلاة</value>
+  </data>
+  <data name="UI.Controls.Toggle.On" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="UI.Controls.Toggle.Off" xml:space="preserve">
+    <value>إيقاف التشغيل</value>
+  </data>
+  <data name="UI.Panel.Dismiss" xml:space="preserve">
+    <value>تجاهل</value>
+  </data>
+  <data name="UI.Panel.Refreshing" xml:space="preserve">
+    <value>جاري التحديث...</value>
+  </data>
+  <data name="UI.Panel.Error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="UI.Settings.Language" xml:space="preserve">
+    <value>اللغة</value>
+  </data>
+  <data name="UI.Settings.LanguageDescription" xml:space="preserve">
+    <value>اللغة المستعملة للعرض</value>
+  </data>
+  <data name="UI.Settings.ServiceProvider" xml:space="preserve">
+    <value>مزود الخدمة</value>
+  </data>
+  <data name="UI.Settings.ServiceProviderDescription" xml:space="preserve">
+    <value>الخدمة التي توفر بيانات أوقات الصلوات</value>
+  </data>
+  <data name="UI.Settings.City" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="UI.Settings.CityDescription" xml:space="preserve">
+    <value>اسم المدينة</value>
+  </data>
+  <data name="UI.Settings.Tabs.General" xml:space="preserve">
+    <value>عامة</value>
+  </data>
+  <data name="UI.ContextMenu.Show" xml:space="preserve">
+    <value>إظهار</value>
+  </data>
+  <data name="UI.ContextMenu.Hide" xml:space="preserve">
+    <value>إخفاء</value>
+  </data>
+  <data name="UI.ContextMenu.Reposition" xml:space="preserve">
+    <value>إعادة التموقع</value>
+  </data>
+  <data name="UI.ContextMenu.Quit" xml:space="preserve">
+    <value>إنهاء</value>
+  </data>
+  <data name="UI.Settings.LaunchOnWindowsStartup" xml:space="preserve">
+    <value>البدء عند تشغيل ويندوز</value>
+  </data>
+  <data name="UI.Settings.LaunchOnWindowsStartupDescription" xml:space="preserve">
+    <value>السماح للأداة بالبدء عند تشغيل النظام</value>
+  </data>
+  <data name="UI.Settings.MinutesShort" xml:space="preserve">
+    <value>د</value>
+  </data>
+  <data name="UI.Settings.JuristicSchool" xml:space="preserve">
+    <value>المذهب الفقهي</value>
+  </data>
+  <data name="UI.Settings.JuristicSchoolDescription" xml:space="preserve">
+    <value>الطريقة الفقهية المتبعة بالنسبة لوقت العصر</value>
+  </data>
+  <data name="Data.JuristicSchool.Standard" xml:space="preserve">
+    <value>قياسي (الشافعي، الحنبلي، المالكي)</value>
+  </data>
+  <data name="Data.JuristicSchool.Hanafi" xml:space="preserve">
+    <value>الحنفي</value>
+  </data>
+  <data name="UI.Settings.HighLatitude" xml:space="preserve">
+    <value>تعديل خطوط العرض العليا</value>
+  </data>
+  <data name="UI.Settings.HighLatitudeDescription" xml:space="preserve">
+    <value>طريقة تقدير وقتي الفجر والعشاء فوق خط العرض 48° تقريبا، حيث قد يستمر الشفق طوال الليل في الصيف</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.Default" xml:space="preserve">
+    <value>افتراضي الخدمة</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.MiddleOfTheNight" xml:space="preserve">
+    <value>منتصف الليل</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.OneSeventh" xml:space="preserve">
+    <value>سُبع الليل</value>
+  </data>
+  <data name="Data.HighLatitudeMethod.AngleBased" xml:space="preserve">
+    <value>حسب الزاوية</value>
+  </data>
+  <data name="UI.Settings.Tabs.Service" xml:space="preserve">
+    <value>الخدمة</value>
+  </data>
+  <data name="UI.Settings.Tabs.Location" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="UI.Settings.Latitude" xml:space="preserve">
+    <value>خط العرض</value>
+  </data>
+  <data name="UI.Settings.LatitudeDescription" xml:space="preserve">
+    <value>خط العرض الذي تقع عليه المدينة</value>
+  </data>
+  <data name="UI.Settings.Longitude" xml:space="preserve">
+    <value>خط الطول</value>
+  </data>
+  <data name="UI.Settings.LongitudeDescription" xml:space="preserve">
+    <value>خط الطول الذي تقع عليه المدينة</value>
+  </data>
+  <data name="UI.Settings.LocationByCountryCode" xml:space="preserve">
+    <value>استعمال معطيات</value>
+  </data>
+  <data name="UI.Settings.LocationByCountryCodeDescription" xml:space="preserve">
+    <value>تعيين المعطيات الأدنى الضرورية للخدمات لتحديد الموقع</value>
+  </data>
+  <data name="UI.Settings.LocationByQuery" xml:space="preserve">
+    <value>استعمال البحث</value>
+  </data>
+  <data name="UI.Settings.LocationByQueryDescription" xml:space="preserve">
+    <value>البحث عن الموقع من خلال عنوان أو اسم مدينة</value>
+  </data>
+  <data name="UI.Settings.LocationByCoordinates" xml:space="preserve">
+    <value>احداثيات معينة</value>
+  </data>
+  <data name="UI.Settings.LocationByCoordinatesDescription" xml:space="preserve">
+    <value>تحديد الموقع من الاحداثيات المقدمة يدويا</value>
+  </data>
+  <data name="UI.Settings.PoweredBy" xml:space="preserve">
+    <value>مشغل بواسطة</value>
+  </data>
+  <data name="UI.Settings.NoResult" xml:space="preserve">
+    <value>لا توجد نتيجة</value>
+  </data>
+  <data name="UI.Settings.LocationByQueryHint" xml:space="preserve">
+    <value>اكتب اسم مدينة أو عنوان (بالإنجليزية)</value>
+  </data>
+  <data name="UI.Settings.Searching" xml:space="preserve">
+    <value>جاري البحث...</value>
+  </data>
+  <data name="UI.Settings.Checking" xml:space="preserve">
+    <value>جاري التحقق...</value>
+  </data>
+  <data name="UI.Settings.Check" xml:space="preserve">
+    <value>تحقق</value>
+  </data>
+  <data name="UI.Settings.ShowSeconds" xml:space="preserve">
+    <value>اظهار الثواني</value>
+  </data>
+  <data name="UI.Settings.ShowSecondsDescription" xml:space="preserve">
+    <value>تحديد ما اذا كانت الثواني تظهر في العد التنازلي</value>
+  </data>
+  <data name="Data.AppDescription" xml:space="preserve">
+    <value>أداة إسلامية بسيطة خاصة بنظام ويندوز والتي تعرض وقت الصلاة القادمة إلى جانب العد العكسي على شريط المهام</value>
+  </data>
+  <data name="UI.Settings.Tabs.About" xml:space="preserve">
+    <value>حول</value>
+  </data>
+  <data name="UI.About.VisitProject" xml:space="preserve">
+    <value>زيارة المشروع</value>
+  </data>
+  <data name="UI.About.Contact" xml:space="preserve">
+    <value>اتصال</value>
+  </data>
+  <data name="UI.Settings.EnableCompactMode" xml:space="preserve">
+    <value>الوضع المضغوط</value>
+  </data>
+  <data name="UI.Settings.EnableCompactModeDescription" xml:space="preserve">
+    <value>جعل الأداة أصغر وتحجز مساحة أقل</value>
+  </data>
+  <data name="UI.Summary.Since" xml:space="preserve">
+    <value>منذ</value>
+  </data>
+  <data name="UI.Settings.ElapsedPeriod" xml:space="preserve">
+    <value>فترة الوقت المنقضي</value>
+  </data>
+  <data name="UI.Settings.ElapsedPeriodDescription" xml:space="preserve">
+    <value>عدد الدقائق التي يتم خلالها تشغيل اشعار بعد دخول الوقت. القيمة 0 تعني تعطيل الاشعار</value>
+  </data>
+  <data name="Data.Salaat.Shuruq" xml:space="preserve">
+    <value>الشروق</value>
+  </data>
+  <data name="UI.Settings.NotificationSound" xml:space="preserve">
+    <value>صوت الاشعار</value>
+  </data>
+  <data name="UI.Settings.NotificationSoundDescription" xml:space="preserve">
+    <value>تشغيل صوت عندما يكون الاشعار نشطا</value>
+  </data>
+  <data name="UI.Settings.File" xml:space="preserve">
+    <value>الملف</value>
+  </data>
+  <data name="UI.Settings.Browse" xml:space="preserve">
+    <value>استعراض...</value>
+  </data>
+  <data name="Data.CalendarType.Hijri" xml:space="preserve">
+    <value>الهجري</value>
+  </data>
+  <data name="Data.CalendarType.UmAlQura" xml:space="preserve">
+    <value>أم القرى</value>
+  </data>
+  <data name="UI.Settings.Calendar" xml:space="preserve">
+    <value>نوع التقويم</value>
+  </data>
+  <data name="UI.Settings.CalendarDescription" xml:space="preserve">
+    <value>التقويم الذي يستخدم لمعرفة التاريخ الهجري</value>
+  </data>
+  <data name="UI.Settings.HijriCalendarAdjustment" xml:space="preserve">
+    <value>تعديل بـ (يوم)</value>
+  </data>
+  <data name="UI.ContextMenu.ManualPosition" xml:space="preserve">
+    <value>تموقع يدوي</value>
+  </data>
+  <data name="UI.About.CheckForUpdates" xml:space="preserve">
+    <value>تحقق من التحديثات</value>
+  </data>
+  <data name="Dialog.AppAlreadyRunning" xml:space="preserve">
+    <value>التطبيق قيد التشغيل بالفعل.</value>
+  </data>
+  <data name="Dialog.WidgetUpToDate" xml:space="preserve">
+    <value>الأداة بالفعل محدثة.</value>
+  </data>
+  <data name="Dialog.NewUpdateAvailableFormat" xml:space="preserve">
+    <value>إصدار جديد متوفر!
+نسخة: {0}
+
+هل تود زيارة صفحة التحميل؟</value>
+  </data>
+  <data name="Dialog.CheckingUpdatesFailed" xml:space="preserve">
+    <value>لم يمكن التحقق من وجود تحديثات.</value>
+  </data>
+  <data name="UI.Panel.ServiceDownHint" xml:space="preserve">
+    <value>الخدمة متوقفة؟
+جرب التبديل إلى خدمة أخرى بالذهاب إلى</value>
+  </data>
+  <data name="UI.Settings.LocalServiceNote" xml:space="preserve">
+    <value>الخدمة المحلية تحتاج إلى احداثيات. تأكد من إدخالها في إعدادات الموقع</value>
+  </data>
+  <data name="Data.PrayerTimesService.Local" xml:space="preserve">
+    <value>محلية (بدون اتصال)</value>
+  </data>
+  <data name="UI.Settings.AdhanSound" xml:space="preserve">
+    <value>صوت الأذان</value>
+  </data>
+  <data name="UI.Settings.AdhanSoundDescription" xml:space="preserve">
+    <value>صوت الأذان الذي يتم تشغيله عند دخول وقت الصلاة</value>
+  </data>
+  <data name="UI.Settings.AdhanFileStandard" xml:space="preserve">
+    <value>ملف الأذان القياسي</value>
+  </data>
+  <data name="UI.Settings.AdhanFileFajr" xml:space="preserve">
+    <value>ملف أذان الفجر</value>
+  </data>
+  <data name="Data.AdhanSound.None" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="Data.AdhanSound.Custom" xml:space="preserve">
+    <value>مخصص</value>
+  </data>
+  <data name="Data.AdhanSound.Adhan1" xml:space="preserve">
+    <value>أذان 1</value>
+  </data>
+  <data name="UI.Controls.SoundPreview.ToolTipIdle" xml:space="preserve">
+    <value>تشغيل معاينة</value>
+  </data>
+  <data name="UI.Controls.SoundPreview.ToolTipPlaying" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="UI.Panel.StopSound" xml:space="preserve">
+    <value>إيقاف الصوت</value>
+  </data>
+  <data name="Data.AdhanSound.Adhan2" xml:space="preserve">
+    <value>أذان 2</value>
+  </data>
+  <data name="UI.Calendar.Hijri" xml:space="preserve">
+    <value>هجري</value>
+  </data>
+  <data name="UI.Calendar.Gregorian" xml:space="preserve">
+    <value>ميلادي</value>
+  </data>
+  <data name="UI.Calendar.NoData" xml:space="preserve">
+    <value>لا توجد بيانات.
+اختر التقويم وأدخل العام والشهر المرغوبين ثم انقر على تحديث</value>
+  </data>
+  <data name="UI.Panel.MoreInfo" xml:space="preserve">
+    <value>المزيد من المعلومات</value>
+  </data>
+  <data name="UI.Window.Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="UI.Window.Minimize" xml:space="preserve">
+    <value>تصغير</value>
+  </data>
+  <data name="UI.Window.Maximize" xml:space="preserve">
+    <value>تكبير</value>
+  </data>
+  <data name="UI.Window.Restore" xml:space="preserve">
+    <value>إستعادة</value>
+  </data>
+  <data name="UI.Calendar.Title" xml:space="preserve">
+    <value>الرزنامة</value>
+  </data>
+  <data name="UI.Learn.Title" xml:space="preserve">
+    <value>تعلم أوقات الصلوات</value>
+  </data>
+  <data name="UI.Settings.Tabs.Times" xml:space="preserve">
+    <value>الأوقات</value>
+  </data>
+  <data name="UI.Settings.TimeAdjustment" xml:space="preserve">
+    <value>تعديل</value>
+  </data>
+  <data name="UI.Settings.TimeAdjustmentDescription" xml:space="preserve">
+    <value>تعديل وقت الصلاة بالمقدار المحدد من الدقائق</value>
+  </data>
+  <data name="UI.Settings.UseGlobal" xml:space="preserve">
+    <value>استعمال القيمة العامة</value>
+  </data>
+  <data name="UI.Settings.TimeVisibility" xml:space="preserve">
+    <value>الظهور</value>
+  </data>
+  <data name="UI.Settings.TimeVisibilityDescription" xml:space="preserve">
+    <value>عرض الوقت في لوحة الأداة</value>
+  </data>
+  <data name="UI.Calendar.DocumentTitle" xml:space="preserve">
+    <value>رزنامة مواقيت الصلاة</value>
+  </data>
+  <data name="UI.Calendar.GeneratedBy" xml:space="preserve">
+    <value>مولدة بواسطة أداة</value>
+  </data>
+  <data name="UI.Calendar.Export" xml:space="preserve">
+    <value>تصدير</value>
+  </data>
+  <data name="UI.Calendar.Preview" xml:space="preserve">
+    <value>معاينة</value>
+  </data>
+  <data name="UI.Calendar.Theme" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="UI.Calendar.ExportPNG" xml:space="preserve">
+    <value>تصدير كـPNG</value>
+  </data>
+  <data name="UI.Calendar.Print" xml:space="preserve">
+    <value>طباعة</value>
+  </data>
+  <data name="UI.Settings.EnableLogs" xml:space="preserve">
+    <value>تمكين السجل</value>
+  </data>
+  <data name="UI.Settings.EnableLogsDescription" xml:space="preserve">
+    <value>السماح بتسجيل معلومات عن سلوك الأداة. (مفيدة لتشخيص المشاكل)</value>
+  </data>
+  <data name="UI.Settings.EnableDebugLogs" xml:space="preserve">
+    <value>تمكين سجل البحث عن الأخطاء</value>
+  </data>
+  <data name="UI.Settings.EnableDebugLogsDescription" xml:space="preserve">
+    <value>احتواء معلومات مفصلة في السجلات.</value>
+  </data>
+  <data name="UI.Settings.DebugLogsNote" xml:space="preserve">
+    <value>سجلات البحث عن الأخطاء قد تحوي معلومات شخصية على غرار الموقع الذي تم إدخاله.</value>
+  </data>
+  <data name="UI.Settings.ShowLogsFile" xml:space="preserve">
+    <value>اظهار ملف السجلات</value>
+  </data>
+  <data name="Dialog.LogsFileNotFound" xml:space="preserve">
+    <value>ملف السجلات غير موجود. قد لا يكون تم إنشاءه بعد.</value>
+  </data>
+  <data name="UI.Settings.AutoAlignment" xml:space="preserve">
+    <value>محاذاة تلقائية</value>
+  </data>
+  <data name="UI.Settings.AutoAlignmentDescription" xml:space="preserve">
+    <value>تكييف محاذاة العناصر إذا كانت الأداة قريبة من الحافة اليمنى أو اليسرى للشاشة.</value>
+  </data>
+  <data name="Config.WidgetPanelStyle.Default" xml:space="preserve">
+    <value>افتراضي</value>
+  </data>
+  <data name="Config.WidgetPanelStyle.Alt" xml:space="preserve">
+    <value>بديل</value>
+  </data>
+  <data name="UI.Settings.PanelStyle" xml:space="preserve">
+    <value>نمط اللوحة</value>
+  </data>
+  <data name="UI.Settings.PanelStyleDescription" xml:space="preserve">
+    <value>نمط وتنسيق اللوحة التي تعرض أوقات الصلوات والتاريخ</value>
+  </data>
+  <data name="UI.Settings.Tabs.Appearance" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="UI.Settings.ShowAyah" xml:space="preserve">
+    <value>إظهار الآية</value>
+  </data>
+  <data name="UI.Settings.ShowAyahDescription" xml:space="preserve">
+    <value>تمكين أو تعطيل ظهور الآية في لوحة الصلوات</value>
+  </data>
+  <data name="UI.Settings.AccentColor" xml:space="preserve">
+    <value>اللون المميز</value>
+  </data>
+  <data name="UI.Settings.AccentColorDescription" xml:space="preserve">
+    <value>اختر اللون المميز للأداة</value>
+  </data>
+  <data name="Config.ThemeAccent.Gold" xml:space="preserve">
+    <value>ذهبي</value>
+  </data>
+  <data name="Config.ThemeAccent.Blue" xml:space="preserve">
+    <value>أزرق</value>
+  </data>
+  <data name="Config.ThemeAccent.Green" xml:space="preserve">
+    <value>أخضر</value>
+  </data>
+  <data name="Config.ThemeAccent.Red" xml:space="preserve">
+    <value>أحمر</value>
+  </data>
+  <data name="Config.ThemeAccent.Yellow" xml:space="preserve">
+    <value>أصفر</value>
+  </data>
+  <data name="Config.ThemeAccent.Teal" xml:space="preserve">
+    <value>فيروزي</value>
+  </data>
+  <data name="Config.ThemeAccent.Orange" xml:space="preserve">
+    <value>برتقالي</value>
+  </data>
+  <data name="Config.ThemeAccent.Purple" xml:space="preserve">
+    <value>بنفسجي</value>
+  </data>
+  <data name="Config.ThemeAccent.Pink" xml:space="preserve">
+    <value>وردي</value>
+  </data>
+  <data name="UI.Settings.NotificationIndicatorOpacity" xml:space="preserve">
+    <value>شفافية مؤشر الإشعار</value>
+  </data>
+  <data name="UI.Settings.NotificationIndicatorOpacityDescription" xml:space="preserve">
+    <value>تعديل شفافية مؤشر الإشعار في زر الأداة على شريط المهام</value>
+  </data>
+  <data name="UI.Settings.Theme" xml:space="preserve">
+    <value>المظهر</value>
+  </data>
+  <data name="UI.Settings.ThemeDescription" xml:space="preserve">
+    <value>اختر المظهر العام للأداة. (لا ينطبق على زر شريط المهام)</value>
+  </data>
+  <data name="Config.ThemeKey.Auto" xml:space="preserve">
+    <value>تلقائي (من النظام)</value>
+  </data>
+  <data name="Config.ThemeKey.Dark" xml:space="preserve">
+    <value>داكن</value>
+  </data>
+  <data name="Config.ThemeKey.Light" xml:space="preserve">
+    <value>فاتح</value>
+  </data>
+  <data name="UI.Settings.ShowGregorianDate" xml:space="preserve">
+    <value>إظهار التاريخ الميلادي</value>
+  </data>
+  <data name="UI.Settings.ShowGregorianDateDescription" xml:space="preserve">
+    <value>تمكين أو تعطيل إظهار التاريخ الميلادي في لوحة الصلوات</value>
+  </data>
+  <data name="UI.Settings.RepeatNotificationSound" xml:space="preserve">
+    <value>تكرار</value>
+  </data>
+  <data name="Notification.Dismiss" xml:space="preserve">
+    <value>تجاهل</value>
+  </data>
+  <data name="Notification.StopSound" xml:space="preserve">
+    <value>إيقاف الصوت</value>
+  </data>
+  <data name="Notification.PrayerTimeEnteredFormat" xml:space="preserve">
+    <value>حان الآن وقت صلاة {0}</value>
+  </data>
+  <data name="Notification.PrayerTimeSoonFormat" xml:space="preserve">
+    <value>وقت صلاة {0} أصبح قريبا</value>
+  </data>
+  <data name="UI.Settings.ReminderNotificationToast" xml:space="preserve">
+    <value>إشعار ويندوز لوقت التنبيه</value>
+  </data>
+  <data name="UI.Settings.ReminderNotificationToastDescription" xml:space="preserve">
+    <value>إظهار إشعار ويندوز عند اقتراب وقت الصلاة القادمة.</value>
+  </data>
+  <data name="UI.Settings.PrayerTimeNotificationToast" xml:space="preserve">
+    <value>إشعار ويندوز لدخول الوقت</value>
+  </data>
+  <data name="UI.Settings.PrayerTimeNotificationToastDescription" xml:space="preserve">
+    <value>إظهار إشعار ويندوز عند دخول وقت الصلاة.</value>
+  </data>
+  <data name="Data.PrayerTimesService.QCH" xml:space="preserve">
+    <value>دار التقويم القطري</value>
+  </data>
+  <data name="UI.Calendar.ServiceNotSupported" xml:space="preserve">
+    <value>الخدمة التي ضبطها لا تدعم البيانات الشهرية.</value>
+  </data>
+  <data name="UI.Settings.QchCity" xml:space="preserve">
+    <value>المدينة</value>
+  </data>
+  <data name="UI.Settings.QchCityDescription" xml:space="preserve">
+    <value>قم بتحديد المدينة المدعومة من طرف دار التقويم القطري</value>
+  </data>
+  <data name="Data.PrayerTimesService.WaktuSolat" xml:space="preserve">
+    <value>Waktu Solat (جاكيم، ماليزيا)</value>
+  </data>
+  <data name="UI.Settings.WaktuSolatServiceNote" xml:space="preserve">
+    <value>المواقيت الرسمية لجاكيم في ماليزيا فقط. تتطلب الإحداثيات، تأكد من ضبطها في إعدادات الموقع</value>
+  </data>
+  <data name="Data.PrayerTimesService.CSV" xml:space="preserve">
+    <value>ملف CSV</value>
+  </data>
+  <data name="UI.Settings.Load" xml:space="preserve">
+    <value>تحميل</value>
+  </data>
+  <data name="UI.Settings.CsvFilePath" xml:space="preserve">
+    <value>مسار الملف</value>
+  </data>
+  <data name="UI.Settings.CsvFilePathDescription" xml:space="preserve">
+    <value>المسار الكامل لملف CSV</value>
+  </data>
+  <data name="UI.Settings.CsvHasHeader" xml:space="preserve">
+    <value>يوجد رأس</value>
+  </data>
+  <data name="UI.Settings.CsvHasHeaderDescription" xml:space="preserve">
+    <value>قم بتحديد ما إذا كان ملف CSV يحتوي على صف رأس</value>
+  </data>
+  <data name="UI.Settings.CsvHasDateColumn" xml:space="preserve">
+    <value>يوجد عمود/أعمدة للتاريخ</value>
+  </data>
+  <data name="UI.Settings.CsvHasDateColumnDescription" xml:space="preserve">
+    <value>قم بتحديد ما إذا كان ملف CSV يحتوي على عمود أو أعمدة للتاريخ</value>
+  </data>
+  <data name="UI.Settings.CsvDateColumnSchema" xml:space="preserve">
+    <value>مخطط عمود/أعمدة التاريخ</value>
+  </data>
+  <data name="UI.Settings.CsvDateColumnSchemaDescription" xml:space="preserve">
+    <value>قم بتحديد طريقة تخزين التاريخ في ملف CSV</value>
+  </data>
+  <data name="UI.Settings.CsvRange" xml:space="preserve">
+    <value>مجال الأوقات</value>
+  </data>
+  <data name="UI.Settings.CsvRangeDescription" xml:space="preserve">
+    <value>قم بتحديد المجال الزمني للصفوف في ملف CSV</value>
+  </data>
+  <data name="UI.Settings.CsvColumnsMap" xml:space="preserve">
+    <value>خريطة الأعمدة</value>
+  </data>
+  <data name="UI.Settings.CsvColumnsMapDescription" xml:space="preserve">
+    <value>قم بربط كل معلومة بالعمود الموافق لها</value>
+  </data>
+  <data name="Config.CsvDateColumnSchema.Single" xml:space="preserve">
+    <value>فردي</value>
+  </data>
+  <data name="Config.CsvDateColumnSchema.Dual" xml:space="preserve">
+    <value>ثنائي (عمود الشهر + عمود اليوم)</value>
+  </data>
+  <data name="Config.CsvRange.Year" xml:space="preserve">
+    <value>العام الحالي</value>
+  </data>
+  <data name="Config.CsvRange.Month" xml:space="preserve">
+    <value>الشهر الحالي</value>
+  </data>
+  <data name="UI.Settings.Date" xml:space="preserve">
+    <value>التاريخ</value>
+  </data>
+  <data name="UI.Settings.Day" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="UI.Settings.Month" xml:space="preserve">
+    <value>الشهر</value>
+  </data>
+  <data name="UI.Settings.Auto_System" xml:space="preserve">
+    <value>تلقائي (من النظام)</value>
+  </data>
+  <data name="UI.Settings.TimeFormat" xml:space="preserve">
+    <value>تنسيق الوقت</value>
+  </data>
+  <data name="UI.Settings.TimeFormatDescription" xml:space="preserve">
+    <value>التنسيق المستخدم لعرض الوقت</value>
+  </data>
+  <data name="Data.AdhanSound.NasserAlQatami" xml:space="preserve">
+    <value>الشيخ ناصر القطامي</value>
+  </data>
+  <data name="Data.AdhanSound.AbdulMajeedAlSuraihi" xml:space="preserve">
+    <value>عبد المجيد السريحي</value>
+  </data>
+  <data name="UI.Settings.UseStandardAdhan" xml:space="preserve">
+    <value>استعمال صوت الأذان القياسي</value>
+  </data>
+  <data name="Dialog.InvalidServiceSettings" xml:space="preserve">
+    <value>بعض الإعدادات الخاصة بالخدمة غير صالحة.</value>
+  </data>
+  <data name="Dialog.MissingZipCode" xml:space="preserve">
+    <value>الرمز البريدي مفقود.</value>
+  </data>
+  <data name="Dialog.MissingCity" xml:space="preserve">
+    <value>اسم المدينة مفقود.</value>
+  </data>
+  <data name="Dialog.MissingCoordinates" xml:space="preserve">
+    <value>إحداثيات الطول و/أو العرض مفقودة.</value>
+  </data>
+  <data name="Dialog.InvalidCsvFile" xml:space="preserve">
+    <value>ملف CSV غير صالح.</value>
+  </data>
+  <data name="Dialog.MissingCsvDateColumn" xml:space="preserve">
+    <value>الربط الخاص بعمود التاريخ مفقود.</value>
+  </data>
+  <data name="Dialog.MissingCsvDayOrMonthColumn" xml:space="preserve">
+    <value>الربط الخاص بعمود اليوم أو الشهر مفقود.</value>
+  </data>
+  <data name="Dialog.MissingCsvTimeColumn" xml:space="preserve">
+    <value>الربط الخاص بأحد أعمدة الوقت مفقود.</value>
+  </data>
+  <data name="Dialog.AppNotificationInitFailed" xml:space="preserve">
+    <value>تعذر تهيئة إشعارات ويندوز.
+تأكد من تثبيت Windows App Runtime Singleton نسخة 1.5.</value>
+  </data>
+  <data name="UI.ContextMenu.Display" xml:space="preserve">
+    <value>شاشة العرض</value>
+  </data>
+  <data name="UI.ContextMenu.AlwaysPrimary" xml:space="preserve">
+    <value>الرئيسية دائما</value>
+  </data>
+  <data name="UI.ContextMenu.AllDisplays" xml:space="preserve">
+    <value>جميع الشاشات</value>
+  </data>
+  <data name="UI.Settings.Color" xml:space="preserve">
+    <value>اللون</value>
+  </data>
+  <data name="Config.WidgetButtonBackgroundType.None" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="Config.WidgetButtonBackgroundType.SolidColor" xml:space="preserve">
+    <value>لون موحد</value>
+  </data>
+  <data name="UI.Settings.TaskbarButtonBackground" xml:space="preserve">
+    <value>خلفية زر شريط المهام</value>
+  </data>
+  <data name="UI.Settings.TaskbarButtonBackgroundDescription" xml:space="preserve">
+    <value>الخلفية الخاصة بزر الأداة على شريط المهام</value>
+  </data>
+  <data name="UI.Settings.ShowLocation" xml:space="preserve">
+    <value>إظهار الموقع</value>
+  </data>
+  <data name="UI.Settings.ShowLocationDescription" xml:space="preserve">
+    <value>تمكين أو تعطيل إظهار الموقع في لوحة الصلوات</value>
+  </data>
+  <data name="Notification.WidgetStillRunning" xml:space="preserve">
+    <value>الأداة لا تزال قيد التشغيل. استخدم أيقونة درج النظام لإظهارها مجددا.</value>
+  </data>
+  <data name="Notification.DismissTimeEntered" xml:space="preserve">
+    <value>حسنا، سأقوم إلى الصلاة</value>
+  </data>
+  <data name="Notification.DismissReminder" xml:space="preserve">
+    <value>حسنا، سأستعد للصلاة</value>
+  </data>
+  <data name="UI.Settings.ShowContentOnLockScreen" xml:space="preserve">
+    <value>إظهار المحتوى على شاشة القفل</value>
+  </data>
+  <data name="UI.Settings.ShowContentOnLockScreenDescription" xml:space="preserve">
+    <value>السماح للأداة بإظهار وقت الصلاة والعد العكسي على شاشة القفل</value>
+  </data>
+  <data name="UI.Settings.OpenLockScreenSettings" xml:space="preserve">
+    <value>فتح إعدادات شاشة القفل</value>
+  </data>
+  <data name="UI.Settings.LockScreenDetailedStatusNote" xml:space="preserve">
+    <value>يجب عليك اختيار هذا التطبيق بصفته المسؤول عن إظهار الحالة التفصيلية على شاشة القفل.</value>
+  </data>
+  <data name="UI.Settings.AutoDetect" xml:space="preserve">
+    <value>كشف تلقائي</value>
+  </data>
+  <data name="Dialog.LocationAccessDenied" xml:space="preserve">
+    <value>لم يتم السماح بالوصول إلى الموقع.</value>
+  </data>
+  <data name="UI.Settings.ShowTrayIcon" xml:space="preserve">
+    <value>إظهار أيقونة درج النظام</value>
+  </data>
+  <data name="UI.Settings.ShowTrayIconDescription" xml:space="preserve">
+    <value>تبقى الأيقونة ظاهرة عند إخفاء الأداة لتتمكن من إظهارها مجددًا أو إغلاق التطبيق.</value>
+  </data>
+</root>

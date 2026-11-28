@@ -1,0 +1,98 @@
+<Window x:Class="SimpleSalatReminder.Views.PrayersFlyoutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        SizeToContent="WidthAndHeight"
+        SourceInitialized="Window_SourceInitialized"
+        Deactivated="Window_Deactivated">
+    <Border x:Name="CardBorder"
+            Width="330"
+            Padding="16"
+            CornerRadius="12"
+            BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="4" Opacity="0.35" Color="#000000"/>
+        </Border.Effect>
+        <StackPanel>
+            <!-- Top Bar -->
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock x:Name="TitleText" Text="Simple Salat Reminder" FontSize="14" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="LocationText" FontSize="11.5" Opacity="0.7" Text="Makkah, SA"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button x:Name="MuteBtn" Content="Mute" Padding="8,4" Margin="0,0,4,0" Click="Mute_Click" Visibility="Collapsed"/>
+                    <Button x:Name="RefreshBtn" Content="↻" ToolTip="Refresh" Padding="8,4" Margin="0,0,4,0" Click="Refresh_Click"/>
+                    <Button x:Name="SettingsBtn" Content="⚙" ToolTip="Settings" Padding="8,4" Click="Settings_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Dates -->
+            <Border x:Name="DateBox" CornerRadius="8" Padding="10,7" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock x:Name="HijriDateText" FontWeight="SemiBold" FontSize="12.5" HorizontalAlignment="Center"/>
+                    <TextBlock x:Name="GregorianDateText" FontSize="11.5" Opacity="0.72" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Active Status Banner -->
+            <Border x:Name="BannerBox" CornerRadius="8" Padding="10,8" Margin="0,0,0,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock x:Name="BannerTitle" FontWeight="SemiBold" FontSize="13"/>
+                        <TextBlock x:Name="BannerSubtitle" FontSize="12" Opacity="0.85"/>
+                    </StackPanel>
+                    <Button x:Name="DismissBtn" Grid.Column="1" Content="Dismiss" Padding="10,4" VerticalAlignment="Center" Click="Dismiss_Click" Visibility="Collapsed"/>
+                </Grid>
+            </Border>
+
+            <!-- Error Banner -->
+            <TextBlock x:Name="ErrorText" Foreground="#EF4444" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8" Visibility="Collapsed"/>
+
+            <!-- Table Header -->
+            <Grid Margin="8,0,8,4" Opacity="0.65">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="78"/>
+                    <ColumnDefinition Width="95"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="ColPrayerHeader" Text="Prayer" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock x:Name="ColAdhanHeader" Grid.Column="1" Text="Adhan" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="ColIqamahHeader" Grid.Column="2" Text="Iqamah" FontSize="11" FontWeight="SemiBold" HorizontalAlignment="Right"/>
+            </Grid>
+
+            <!-- Prayer Rows -->
+            <ItemsControl x:Name="PrayersList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border CornerRadius="6" Padding="8,6" Margin="0,2" Background="{Binding RowBackground}">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="78"/>
+                                    <ColumnDefinition Width="95"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Name}" FontWeight="{Binding FontWeight}" Opacity="{Binding RowOpacity}"/>
+                                <TextBlock Grid.Column="1" Text="{Binding AdhanText}" FontWeight="{Binding FontWeight}" Opacity="{Binding RowOpacity}" HorizontalAlignment="Right"/>
+                                <TextBlock Grid.Column="2" Text="{Binding IqamahText}" FontWeight="{Binding FontWeight}" Opacity="{Binding IqamahOpacity}" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </Border>
+</Window>

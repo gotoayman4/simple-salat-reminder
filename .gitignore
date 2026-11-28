@@ -1,0 +1,12 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+logs/
+
+# mirrored from central guidelines repo
+_guidelines/
+.guidelines-backups/
+_skills/
+.agents/skills/

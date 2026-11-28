@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/AwqatSalaat.Common/AwqatSalaat.Common.csproj" />
+    <Project Path="src/SimpleSalatReminder/SimpleSalatReminder.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SimpleSalatReminder.Tests/SimpleSalatReminder.Tests.csproj" />
+  </Folder>
+</Solution>
