@@ -58,12 +58,62 @@ public static class SettingsStore
                 loaded.AdhanSound = AdhanSound.NasserAlQatami;
             }
 
+            NormalizeSoundPaths(loaded);
+
             return loaded;
         }
         catch
         {
             return new AppSettings();
         }
+    }
+
+    /// <summary>
+    /// Repairs sound settings saved by older builds: migrates the Iqamah sound
+    /// default to "Qad Qamatis-Salah" (one-time, flagged) and resets paths that
+    /// point at shipped Sounds assets which no longer ship. Genuine external
+    /// custom files are never touched, even when missing on disk.
+    /// </summary>
+    public static void NormalizeSoundPaths(AppSettings s)
+    {
+        // The Iqamah default changed from the birds clip to "Qad Qamatis-Salah";
+        // only settings saved by older builds (or never customized) pick it up.
+        if (!s.IqamahSoundDefaultMigrated)
+        {
+            if (string.Equals(s.IqamahSoundFile?.Trim(), AppSettings.LegacyIqamahSoundDefault, StringComparison.OrdinalIgnoreCase))
+            {
+                s.IqamahSoundFile = AppSettings.DefaultIqamahSoundFile;
+            }
+            s.IqamahSoundDefaultMigrated = true;
+        }
+
+        s.PreAdhanSoundFile = RepairShippedSoundPath(s.PreAdhanSoundFile, AppSettings.DefaultPreAdhanSoundFile);
+        s.IqamahSoundFile = RepairShippedSoundPath(s.IqamahSoundFile, AppSettings.DefaultIqamahSoundFile);
+    }
+
+    private static string RepairShippedSoundPath(string? path, string defaultPath)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return defaultPath;
+
+        var trimmed = path.Trim();
+        if (NotificationSounds.FindByPath(trimmed) is not null ||
+            File.Exists(FileHelper.AbsolutePath(trimmed)))
+        {
+            return trimmed;
+        }
+
+        // Missing and not catalogued: paths inside the shipped Sounds folder are
+        // retired built-ins — fall back to the section default. Anything else is
+        // a user file; keep it so the "file not found" state stays visible.
+        var absolute = FileHelper.AbsolutePath(trimmed);
+        var shippedRoot = FileHelper.AbsolutePath(@"Sounds");
+        if (absolute is not null && shippedRoot is not null &&
+            absolute.StartsWith(shippedRoot + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+        {
+            return defaultPath;
+        }
+
+        return trimmed;
     }
 
     public static void Save(AppSettings settings)

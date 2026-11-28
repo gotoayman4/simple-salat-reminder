@@ -92,10 +92,16 @@ public class AppSettings
     public int HijriAdjustment { get; set; } = 0;
     public string ShortTimePattern { get; set; } = string.Empty;
 
+    // Sound defaults (relative paths into the app's shipped Sounds folder)
+    public const string DefaultPreAdhanSoundFile = @"Sounds\birds_chirping.mp3";
+    public const string DefaultIqamahSoundFile = @"Sounds\qad_qamatis_salah.mp3";
+    /// <summary>Iqamah default from builds before the real phrase clips shipped.</summary>
+    public const string LegacyIqamahSoundDefault = @"Sounds\birds_chirping.mp3";
+
     // Pre-Adhan Reminder (Global)
     public int GlobalPreAdhanMinutes { get; set; } = 10;
     public bool EnablePreAdhanSound { get; set; } = true;
-    public string PreAdhanSoundFile { get; set; } = @"Sounds\birds_chirping.mp3";
+    public string PreAdhanSoundFile { get; set; } = DefaultPreAdhanSoundFile;
     public bool RepeatPreAdhanSound { get; set; } = false;
     public bool EnablePreAdhanToast { get; set; } = true;
 
@@ -110,8 +116,10 @@ public class AppSettings
     public int GlobalPreIqamahMinutes { get; set; } = 2;
     public bool EnablePreIqamahSound { get; set; } = true;
     public bool EnableIqamahSound { get; set; } = true;
-    public string IqamahSoundFile { get; set; } = @"Sounds\qad_qamatis_salah.mp3";
+    public string IqamahSoundFile { get; set; } = DefaultIqamahSoundFile;
     public bool EnableIqamahToast { get; set; } = true;
+    /// <summary>Guards the one-time Iqamah sound default migration so deliberate re-picks survive.</summary>
+    public bool IqamahSoundDefaultMigrated { get; set; }
 
     public Dictionary<string, PrayerReminderConfig> Prayers { get; set; } = CreateDefaultPrayerConfigs();
     public AppearanceSettings Appearance { get; set; } = new();
