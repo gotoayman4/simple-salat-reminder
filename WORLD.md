@@ -31,7 +31,7 @@ It solves two specific gaps: providing **customizable per-prayer Iqamah (الإ�
 - **4-Stage Reminder & Iqamah Engine:** Configurable global + per-prayer Pre-Adhan alerts, Adhan audio/toast, and per-prayer Iqamah countdowns + alerts.
 - **Customizable Fixed View:** System Tray live countdown badge + optional floating always-on-top Mini-Pill (layout, visible fields, font size, opacity, theme, alert colors, corner anchor/drag, fullscreen auto-hide).
 - **Zero-Friction Location Setup:** 1-click Auto-Detect (`Geolocator` + IP fallback) and Country/City search with automatic method suggestion.
-- **Distribution & Auto-Update (Next Milestone):** GitHub Releases installer/portable package, in-app auto-update check, and a simple web landing page for smooth user downloads.
+- **Distribution & Auto-Update (Shipped 2026-11-28):** GitHub Releases installer (Velopack, per-user, no admin rights), in-app consent-first auto-update from the GitHub Releases feed, and the bilingual web landing page on Netlify (landing only — never the update feed). See [ADR 002](docs/adr/002-auto-update-and-distribution.md).
 
 ---
 
@@ -41,7 +41,7 @@ It solves two specific gaps: providing **customizable per-prayer Iqamah (الإ�
 - No `Shell_TrayWnd` `SetParent` window injection, no `UIAutomationClient` taskbar polling, and no legacy Windows 7–10 `CSDeskBand`.
 
 ### NOT: A Cloud / Account-Based Platform
-- No user accounts, no login, no backend database, no telemetry or tracking. All settings and caches stay local in `%LocalAppData%\SimpleSalatReminder\`.
+- No user accounts, no login, no backend database, no telemetry or tracking. All settings and caches stay local in `%AppData%\SimpleSalatReminder\` (Roaming — per-user; never inside the Velopack-managed install root in LocalAppData).
 
 ### NOT: A Bloated Islamic Super-App
 - No Quran reader, social feed, tasbih counter, or unrelated widgets. Stay laser-focused on prayer times, Adhan, and Iqamah reminders.

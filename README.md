@@ -5,7 +5,14 @@ A lightweight Windows 10/11 desktop prayer times, Adhan, and **Iqamah (الإق�
 - **Product intent & guardrails:** [WORLD.md](WORLD.md)
 - **Binding rules & build commands:** [AGENTS.md](AGENTS.md)
 - **Subsystem & architecture reference:** [docs/AI_ARCHITECTURE.md](docs/AI_ARCHITECTURE.md)
-- **Architecture decisions:** [docs/adr/001-wpf-tray-and-floating-pill.md](docs/adr/001-wpf-tray-and-floating-pill.md)
+- **Architecture decisions:** [docs/adr/](docs/adr/) — tray/pill design, auto-update & distribution
+
+## Download & Install
+
+- **Website:** https://simple-salat-reminder.netlify.app (bilingual EN/AR landing page)
+- **Installer:** [GitHub Releases](https://github.com/gotoayman4/simple-salat-reminder/releases/latest) — per-user install for Windows 10/11 (64-bit), .NET runtime bundled, **no administrator rights needed**.
+- **Auto-update:** the app silently checks GitHub Releases after launch and every few hours; downloads and installs happen only with your consent — applied when you quit or explicitly restart, never forced.
+- **Releases are cut by CI:** pushing a tag `v*.*.*` matching the csproj `<Version>` builds the installer, publishes the release (which is also the update feed), and keeps the two newest stable releases. Pushes to `main` produce installer artifacts on the workflow run.
 
 ## Quick Start
 
@@ -26,14 +33,17 @@ src/
   SimpleSalatReminder/
     Models/                   AppSettings, PrayerReminderConfig, AppearanceSettings, ReminderSnapshot
     Services/                 AppController, PrayerReminderEngine, LocationLookupService,
-                              LocalizationService, TrayService, AudioService, ToastService, SettingsStore
+                              LocalizationService, TrayService, AudioService, ToastService, SettingsStore, UpdateService
     Views/                    MiniPillWindow, PrayersFlyoutWindow, SettingsWindow
     Helpers/                  Theme, time formatting, fullscreen & Alt+Tab Win32 helpers
 tests/
   SimpleSalatReminder.Tests/  xUnit behavioral tests for the 4-stage reminder & Iqamah engine
+website/                      Static bilingual (EN/AR) landing page deployed to Netlify
+.github/workflows/release.yml Build/test/installer pipeline + GitHub Release publishing (update feed)
 docs/
   AI_ARCHITECTURE.md          Subsystem & data-flow reference
   adr/                        Architecture decision records
+CHANGELOG.md                  User-facing release notes; CI requires an entry per released version
 ```
 
 ## Documentation Map

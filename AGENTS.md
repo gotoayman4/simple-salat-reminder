@@ -130,8 +130,8 @@ Read `AGENTS.md` and `WORLD.md` (intent + `mode` + `capabilities`) — always; `
 | Notifications        | `Microsoft.Toolkit.Uwp.Notifications` | `7.1.3` |
 | Prayer & Geo Libs    | `CsvHelper` / `Newtonsoft.Json` / `TimeZoneConverter` / `Serilog` | `33.1.0` / `13.0.3` / `6.1.0` / `4.0.0` |
 | Test Framework       | `xunit` / `Microsoft.NET.Test.Sdk` | `2.9.2` / `17.12.0` |
-| Backend / Database   | Local JSON (`%LocalAppData%\SimpleSalatReminder\`) | `System.Text.Json` |
-| Distribution (next)  | GitHub Releases + Auto-Update + Web Landing Page | Planned |
+| Backend / Database   | Local JSON (`%AppData%\SimpleSalatReminder\` Roaming) | `System.Text.Json` |
+| Distribution         | Velopack installer + auto-update / GitHub Releases feed / Netlify landing page | `Velopack` / `vpk` `1.2.161` |
 
 ### Forbidden Patterns and Dependencies
 
@@ -160,6 +160,9 @@ dotnet run --project src/SimpleSalatReminder/SimpleSalatReminder.csproj
 - `NotifyIcon.Text` throws if >= 64 chars — always truncate tray tooltips to `<= 63` chars. — 2026-11-28
 - `TimeZoneHelper` in `AwqatSalaat.Common` is `internal` — use `TimeZoneConverter.TZConvert` directly in `SimpleSalatReminder`. — 2026-11-28
 - Enum `ComboBox`es bound via `BindEnumCombo` use `{ Value, Label }` wrappers — read/write `.SelectedValue`, not `.SelectedItem`. — 2026-11-28
+- `VelopackApp.Build().Run()` must be the FIRST statement in `App.OnStartup`, before the single-instance mutex — it processes Velopack's `--veloapp-install`/update hook arguments. — 2026-11-28
+- Velopack owns and recreates `%LocalAppData%\SimpleSalatReminder\` (install root) on every install/overwrite — NEVER store user data there; `SettingsStore` uses `%AppData%\SimpleSalatReminder\` (Roaming) with a one-time legacy migration. — 2026-11-28
+- `dotnet tool restore` installs `vpk` as a local tool — invoke it as `dotnet vpk ...`, not bare `vpk`; `vpk pack` refuses a version already present in `Releases/` (clear it or bump the version). — 2026-11-28
 
 ### How to Use This File
 
