@@ -165,6 +165,7 @@ dotnet run --project src/SimpleSalatReminder/SimpleSalatReminder.csproj
 - `dotnet tool restore` installs `vpk` as a local tool — invoke it as `dotnet vpk ...`, not bare `vpk`; `vpk pack` refuses a version already present in `Releases/` (clear it or bump the version). — 2026-11-28
 - WinForms `ColorDialog` has no `Title` property and WPF `Window` does not implement `System.Windows.Forms.IWin32Window` — call bare `ShowDialog()`, never `ShowDialog(window)` or set a `.Title`. — 2026-11-28
 - Test hooks on the app's `internal` WPF members reach the test suite via `[assembly: InternalsVisibleTo("SimpleSalatReminder.Tests")]` in `src/SimpleSalatReminder/Properties/AssemblyInfo.cs` — keep that attribute when adding more hooks. — 2026-11-28
+- One-time settings-default migrations (e.g. Iqamah sound default) MUST be gated by a persisted bool flag in `AppSettings` (see `IqamahSoundDefaultMigrated` + `SettingsStore.NormalizeSoundPaths`) — otherwise a user's deliberate re-pick of the old default is silently reverted on every load. Retired shipped sound paths reset only when they resolve inside the app's `Sounds\` folder; external custom files are never touched. — 2026-11-29
 
 ### How to Use This File
 
