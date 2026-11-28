@@ -1,0 +1,134 @@
+# Release pipeline for Simple Salat Reminder.
+#
+# - Push to main: build + test gate, then produce the installer (Velopack setup.exe)
+#   and update packages as downloadable workflow artifacts.
+# - Push tag v*.*.* (tag MUST equal 'v' + <Version> in the csproj): everything above,
+#   plus a GitHub Release marked latest — this release is the app's update feed.
+#
+# Architecture follows the steering repo's electron-auto-update skill, ported to
+# Velopack: GitHub Releases is the only update feed (Netlify is landing page only),
+# no token ships in the app, one version per release, never reuse a version,
+# keep current + previous stable releases.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Resolve version
+        id: ver
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF -like 'refs/tags/v*') {
+            $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          } else {
+            [xml]$csproj = Get-Content src/SimpleSalatReminder/SimpleSalatReminder.csproj
+            $version = ($csproj.Project.PropertyGroup.Version | Select-Object -First 1).Trim()
+          }
+          if (-not $version) { throw "Unable to resolve the app version." }
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "VERSION=$version" >> $env:GITHUB_ENV
+          Write-Host "Resolved version: $version"
+
+      - name: Verify tag matches project version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          [xml]$csproj = Get-Content src/SimpleSalatReminder/SimpleSalatReminder.csproj
+          $projectVersion = ($csproj.Project.PropertyGroup.Version | Select-Object -First 1).Trim()
+          if ($env:GITHUB_REF_NAME.TrimStart('v') -ne $projectVersion) {
+            throw "Tag '$env:GITHUB_REF_NAME' does not match project version '$projectVersion'. A tag MUST equal 'v' + <Version>."
+          }
+
+      - name: Verify CHANGELOG has notes for this version
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: |
+          $content = ((Get-Content CHANGELOG.md -Raw) -replace "`r`n", "`n")
+          $heading = "## [$env:VERSION]"
+          if (-not $content.Contains($heading)) {
+            throw "CHANGELOG.md has no '$heading' entry. Every released version needs user-facing notes."
+          }
+          $pattern = [regex]::Escape($heading) + '\s*\n(.*?)(?=\n## \[|\z)'
+          $match = [regex]::Match($content, $pattern, [System.Text.RegularExpressions.RegexOptions]::Singleline)
+          if (-not $match.Success -or -not $match.Groups[1].Value.Trim()) {
+            throw "CHANGELOG.md section for $env:VERSION is empty."
+          }
+          Set-Content -Path release-notes.md -Value $match.Groups[1].Value.Trim()
+
+      - name: Build
+        run: dotnet build SimpleSalatReminder.slnx --configuration Release
+
+      - name: Test
+        run: dotnet test SimpleSalatReminder.slnx --configuration Release --no-build
+
+      - name: Publish (self-contained win-x64)
+        run: dotnet publish src/SimpleSalatReminder/SimpleSalatReminder.csproj --configuration Release -r win-x64 --self-contained true -o publish
+
+      - name: Restore vpk tool
+        run: dotnet tool restore
+
+      - name: Pack installer + update packages
+        shell: pwsh
+        run: dotnet vpk pack -u SimpleSalatReminder -v $env:VERSION -p publish -e SimpleSalatReminder.exe --icon src/app.ico --packTitle "Simple Salat Reminder"
+
+      - name: Upload installer artifact (branch builds)
+        if: startsWith(github.ref, 'refs/heads/')
+        uses: actions/upload-artifact@v4
+        with:
+          name: SimpleSalatReminder-${{ steps.ver.outputs.version }}-installer
+          path: Releases/
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (tags)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem Releases -File | ForEach-Object { $_.FullName }
+          gh release create $env:GITHUB_REF_NAME @files `
+            --title "Simple Salat Reminder $env:VERSION" `
+            --notes-file release-notes.md --latest
+
+      - name: Prune old stable releases (keep current + previous)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $releases = gh release list --limit 100 --json tagName,isLatest,isPrerelease | ConvertFrom-Json
+          $stable = $releases | Where-Object { -not $_.isPrerelease } |
+            Sort-Object { [version]($_.tagName.TrimStart('v')) } -Descending
+          if ($stable.Count -gt 2) {
+            $stale = $stable | Select-Object -Skip 2
+            foreach ($r in $stale) {
+              Write-Host "Deleting stale release $($r.tagName)"
+              gh release delete $r.tagName --yes --cleanup-tag
+            }
+          }

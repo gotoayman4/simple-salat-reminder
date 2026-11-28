@@ -5,8 +5,18 @@ obj/
 *.suo
 logs/
 
+# release build outputs (CI and local packing)
+publish/
+Releases/
+
 # mirrored from central guidelines repo
 _guidelines/
 .guidelines-backups/
 _skills/
 .agents/skills/
+
+# Local Netlify folder
+.netlify
+
+# agent session artifacts
+.zcode/
