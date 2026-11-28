@@ -130,6 +130,12 @@ public partial class SettingsWindow : Window
         PreIqamahColorBox.Text = s.Appearance.PreIqamahColorHex;
     }
 
+    private static string GetAppVersion()
+    {
+        var ver = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version;
+        return ver is null ? "?" : $"{ver.Major}.{ver.Minor}.{ver.Build}";
+    }
+
     private void ApplyLocalization(string? lang)
     {
         var code = string.IsNullOrWhiteSpace(lang) ? "en" : lang;
@@ -168,6 +174,8 @@ public partial class SettingsWindow : Window
         RebindEnumCombo<AppThemeMode>(ThemeBox, code);
         AdjustDaysLabel.Text = LocalizationService.Get("Gen.AdjustDays", code);
         StartupCheck.Content = LocalizationService.Get("Gen.Startup", code);
+        VersionLabel.Text = LocalizationService.Get("Gen.Version", code);
+        VersionValueText.Text = GetAppVersion();
 
         LocHeaderText.Text = LocalizationService.Get("Loc.Header", code);
         AutoDetectBtn.Content = LocalizationService.Get("Loc.AutoDetect", code);

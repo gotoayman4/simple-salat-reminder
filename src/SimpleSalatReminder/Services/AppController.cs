@@ -1,7 +1,15 @@
 using AwqatSalaat.Data;
 using AwqatSalaat.Extensions;
 using AwqatSalaat.Helpers;
+using AwqatSalaat.Services.AlAdhan;
+using AwqatSalaat.Services.QCH;
+using AwqatSalaat.Services.SalahHour;
+using AwqatSalaat.Services.WaktuSolat;
 using SimpleSalatReminder.Models;
+using System.Net;
+using System.Net.Http;
+using System.Net.NetworkInformation;
+using System.Net.Sockets;
 using System.Windows.Threading;
 
 namespace SimpleSalatReminder.Services;
@@ -96,12 +104,15 @@ public sealed class AppController : IDisposable
             }
             else
             {
-                ErrorMessage = "No prayer times returned for the selected location.";
+                // A provider answered but returned nothing usable (or Local produced nothing).
+                ErrorMessage = Settings.Service != PrayerTimesService.Local
+                    ? (IsNetworkAvailable() ? Get("Error.ServiceDown") : Get("Error.Offline"))
+                    : Get("Error.Generic");
             }
         }
         catch (Exception ex)
         {
-            ErrorMessage = ex.Message;
+            ErrorMessage = ClassifyError(ex);
         }
         finally
         {
@@ -139,6 +150,36 @@ public sealed class AppController : IDisposable
         Engine.DismissActiveAlert(CurrentSnapshot);
         EvaluateNow(raiseEvents: false);
     }
+
+    private static bool IsNetworkAvailable() => NetworkInterface.GetIsNetworkAvailable();
+
+    /// <summary>
+    /// Maps a fetch failure to a localized, actionable message. Distinguishes the
+    /// user being offline from the prayer-times provider being unavailable, and
+    /// points the user to the provider setting instead of surfacing raw English
+    /// exception text.
+    /// </summary>
+    private static string ClassifyError(Exception ex)
+    {
+        if (!IsNetworkAvailable()) return Get("Error.Offline");
+
+        // Provider APIs rejected/returned no data ("No result", invalid payload…)
+        if (ex is QchException or SalahHourApiException or WaktuSolatApiException or AlAdhanApiException)
+            return Get("Error.ServiceDown");
+
+        // HTTP 5xx = the provider itself is failing; 4xx = request/location problem.
+        if (ex is HttpRequestException { StatusCode: not null } http)
+            return (int)http.StatusCode >= 500 ? Get("Error.ServiceDown") : Get("Error.Generic");
+
+        // DNS/socket failures with the NIC up — treat as a connection problem.
+        if (ex is SocketException || ex.InnerException is SocketException)
+            return Get("Error.Offline");
+
+        // Timeouts and anything else could be either side; generic guidance covers both.
+        return Get("Error.Generic");
+    }
+
+    private static string Get(string key) => LocalizationService.Get(key);
 
     private void Tick()
     {

@@ -30,6 +30,7 @@
                                 <RowDefinition Height="34"/>
                                 <RowDefinition Height="34"/>
                                 <RowDefinition Height="34"/>
+                                <RowDefinition Height="34"/>
                             </Grid.RowDefinitions>
 
                             <TextBlock x:Name="LanguageLabel" Text="Language" VerticalAlignment="Center"/>
@@ -56,6 +57,9 @@
                             </StackPanel>
 
                             <CheckBox x:Name="StartupCheck" Grid.Row="3" Grid.Column="1" Content="Launch automatically on Windows startup" VerticalAlignment="Center"/>
+
+                            <TextBlock x:Name="VersionLabel" Text="Version" Grid.Row="4" VerticalAlignment="Center" Foreground="#475569"/>
+                            <TextBlock x:Name="VersionValueText" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#1E293B"/>
                         </Grid>
 
                         <Separator Margin="0,4,0,12"/>

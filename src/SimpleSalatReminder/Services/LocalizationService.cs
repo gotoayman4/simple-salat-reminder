@@ -102,6 +102,12 @@ public static class LocalizationService
         ["Gen.Calendar"] = "Hijri Calendar / Offset",
         ["Gen.AdjustDays"] = "Adjustment (days):",
         ["Gen.Startup"] = "Launch automatically on Windows startup",
+        ["Gen.Version"] = "Version",
+
+        // Data-fetch errors
+        ["Error.Offline"] = "You appear to be offline. Check your internet connection, then press Refresh to try again.",
+        ["Error.ServiceDown"] = "The prayer-times service is temporarily unavailable. You can keep using the last cached times, or open Settings → Prayer Times Service and choose another provider (for example, Offline / Local Calculation).",
+        ["Error.Generic"] = "Could not load prayer times. Check your internet connection, or open Settings → Prayer Times Service to choose another provider.",
         ["Svc.Header"] = "Prayer Times Service",
         ["Svc.Provider"] = "Service Provider",
         ["Svc.Method"] = "Calculation Method",
@@ -264,6 +270,12 @@ public static class LocalizationService
         ["Gen.Calendar"] = "التقويم الهجري / التعديل",
         ["Gen.AdjustDays"] = "تعديل (أيام):",
         ["Gen.Startup"] = "التشغيل تلقائياً مع بدء ويندوز",
+        ["Gen.Version"] = "الإصدار",
+
+        // Data-fetch errors
+        ["Error.Offline"] = "يبدو أنك غير متصل بالإنترنت. تحقق من اتصالك بالإنترنت ثم اضغط تحديث المواقيت للمحاولة مرة أخرى.",
+        ["Error.ServiceDown"] = "خدمة المواقيت غير متاحة حاليًا. يمكنك الاستمرار بآخر مواقيت مخزّنة، أو فتح الإعدادات ← مصدر مواقيت الصلاة واختيار مزود آخر (مثل الحساب المحلي بدون إنترنت).",
+        ["Error.Generic"] = "تعذر تحميل مواقيت الصلاة. تحقق من اتصالك بالإنترنت، أو افتح الإعدادات ← مصدر مواقيت الصلاة لاختيار مزود آخر.",
         ["Svc.Header"] = "مصدر مواقيت الصلاة",
         ["Svc.Provider"] = "مزود الخدمة",
         ["Svc.Method"] = "طريقة الحساب",

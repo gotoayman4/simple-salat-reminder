@@ -142,7 +142,7 @@ Read `AGENTS.md` and `WORLD.md` (intent + `mode` + `capabilities`) — always; `
 
 ### Project-Specific Mandates
 
-- **4-Stage Reminder Engine:** `PrayerReminderEngine` owns `Upcoming → PreAdhan → WaitingForIqamah → PreIqamah → AtIqamah`. Per-prayer Iqamah defaults: Fajr `25m`, Dhuhr `20m`, Asr `20m`, Maghrib `10m`, Isha `20m` (customizable `0–90m`).
+- **4-Stage Reminder Engine:** `PrayerReminderEngine` owns `Upcoming → PreAdhan → WaitingForIqamah → PreIqamah → AtIqamah`. Per-prayer Iqamah defaults: Fajr `20m`, Dhuhr `15m`, Asr `20m`, Maghrib `10m`, Isha `20m` (customizable `0–90m`).
 - **Location Simplicity:** Never expose raw `LocationDetectionMode` enums to users; keep 1-click Auto-Detect (`Geolocator` + IP fallback) and Country/City search, auto-resolving coordinates on save.
 - **Bilingual & RTL:** Support `en` (LTR) and `ar` (RTL) across every window, flyout, mini-pill, and tray menu; force `FlowDirection="LeftToRight"` on hex color and file path inputs.
 

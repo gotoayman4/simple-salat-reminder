@@ -151,12 +151,12 @@ public class PrayerReminderEngineTests
     }
 
     [Fact]
-    public void DefaultIqamahOffsets_Are20MinutesForDhuhrAsrIsha()
+    public void DefaultIqamahOffsets_MatchSpecifiedDefaults()
     {
         var settings = new AppSettings();
-        Assert.Equal(25, settings.EffectiveIqamahMinutes(nameof(PrayerTimes.Fajr)));
+        Assert.Equal(20, settings.EffectiveIqamahMinutes(nameof(PrayerTimes.Fajr)));
         Assert.Equal(0, settings.EffectiveIqamahMinutes(nameof(PrayerTimes.Shuruq)));
-        Assert.Equal(20, settings.EffectiveIqamahMinutes(nameof(PrayerTimes.Dhuhr)));
+        Assert.Equal(15, settings.EffectiveIqamahMinutes(nameof(PrayerTimes.Dhuhr)));
         Assert.Equal(20, settings.EffectiveIqamahMinutes(nameof(PrayerTimes.Asr)));
         Assert.Equal(10, settings.EffectiveIqamahMinutes(nameof(PrayerTimes.Maghrib)));
         Assert.Equal(20, settings.EffectiveIqamahMinutes(nameof(PrayerTimes.Isha)));

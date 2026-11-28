@@ -5,6 +5,16 @@ All notable changes to Simple Salat Reminder are documented here. Format follows
 workflow refuses to publish a version that has no entry here, and a version is
 never reused once released.
 
+## [0.2.0] - 2026-11-28
+
+### Added
+- App version now shown on the General tab of Settings, localized in English and Arabic.
+- Clearer prayer-times error messages: the app now distinguishes being offline from the selected service being down, in the UI language, and tells the user to switch providers in Settings when the service is unavailable.
+
+### Changed
+- Default Iqamah offsets: Fajr 20 min (was 25), Dhuhr 15 min (was 20); Asr/Maghrib/Isha unchanged. Existing saved settings are not affected.
+- The floating mini-pill shows seconds in the countdown by default for new installations.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

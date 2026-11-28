@@ -53,7 +53,7 @@ public class AppearanceSettings
     public bool ShowPrayerName { get; set; } = true;
     public bool ShowPrayerTime { get; set; } = true;
     public bool ShowCountdown { get; set; } = true;
-    public bool ShowSeconds { get; set; } = false;
+    public bool ShowSeconds { get; set; } = true;
     public bool ShowIqamahBadge { get; set; } = true;
     public double FontSize { get; set; } = 12.0;
     public double Opacity { get; set; } = 0.94;
@@ -118,9 +118,9 @@ public class AppSettings
 
     public static Dictionary<string, PrayerReminderConfig> CreateDefaultPrayerConfigs() => new()
     {
-        [nameof(PrayerTimes.Fajr)] = new PrayerReminderConfig { IqamahMinutesAfterAdhan = 25, EnableIqamah = true },
+        [nameof(PrayerTimes.Fajr)] = new PrayerReminderConfig { IqamahMinutesAfterAdhan = 20, EnableIqamah = true },
         [nameof(PrayerTimes.Shuruq)] = new PrayerReminderConfig { IqamahMinutesAfterAdhan = 0, EnableIqamah = false, ShowInList = true },
-        [nameof(PrayerTimes.Dhuhr)] = new PrayerReminderConfig { IqamahMinutesAfterAdhan = 20, EnableIqamah = true },
+        [nameof(PrayerTimes.Dhuhr)] = new PrayerReminderConfig { IqamahMinutesAfterAdhan = 15, EnableIqamah = true },
         [nameof(PrayerTimes.Asr)] = new PrayerReminderConfig { IqamahMinutesAfterAdhan = 20, EnableIqamah = true },
         [nameof(PrayerTimes.Maghrib)] = new PrayerReminderConfig { IqamahMinutesAfterAdhan = 10, EnableIqamah = true },
         [nameof(PrayerTimes.Isha)] = new PrayerReminderConfig { IqamahMinutesAfterAdhan = 20, EnableIqamah = true },
