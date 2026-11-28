@@ -74,7 +74,7 @@ jobs:
           if (-not $content.Contains($heading)) {
             throw "CHANGELOG.md has no '$heading' entry. Every released version needs user-facing notes."
           }
-          $pattern = [regex]::Escape($heading) + '\s*\n(.*?)(?=\n## \[|\z)'
+          $pattern = [regex]::Escape($heading) + '[^\n]*\n(.*?)(?=\n## \[|\z)'
           $match = [regex]::Match($content, $pattern, [System.Text.RegularExpressions.RegexOptions]::Singleline)
           if (-not $match.Success -or -not $match.Groups[1].Value.Trim()) {
             throw "CHANGELOG.md section for $env:VERSION is empty."
