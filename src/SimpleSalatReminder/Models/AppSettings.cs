@@ -110,7 +110,7 @@ public class AppSettings
     public int GlobalPreIqamahMinutes { get; set; } = 2;
     public bool EnablePreIqamahSound { get; set; } = true;
     public bool EnableIqamahSound { get; set; } = true;
-    public string IqamahSoundFile { get; set; } = @"Sounds\birds_chirping.mp3";
+    public string IqamahSoundFile { get; set; } = @"Sounds\qad_qamatis_salah.mp3";
     public bool EnableIqamahToast { get; set; } = true;
 
     public Dictionary<string, PrayerReminderConfig> Prayers { get; set; } = CreateDefaultPrayerConfigs();

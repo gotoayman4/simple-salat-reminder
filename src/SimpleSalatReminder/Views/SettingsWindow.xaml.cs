@@ -30,6 +30,9 @@ public partial class SettingsWindow : Window
 {
     private const string CustomSoundOption = "__custom__";
 
+    /// <summary>Retired from the Adhan Voice dropdown (files no longer ship); stored selections are remapped on load.</summary>
+    private static readonly AdhanSound[] RetiredAdhanSounds = [AdhanSound.Adhan1, AdhanSound.Adhan2];
+
     private static readonly string[] PresetColorHexes =
     [
         "#FFD97706", "#FF059669", "#FFDC2626", // app defaults
@@ -100,7 +103,7 @@ public partial class SettingsWindow : Window
         RepeatPreAdhanCheck.IsChecked = s.RepeatPreAdhanSound;
         PreAdhanToastCheck.IsChecked = s.EnablePreAdhanToast;
 
-        BindEnumCombo(AdhanSoundBox, s.AdhanSound, s.DisplayLanguage);
+        BindEnumCombo(AdhanSoundBox, s.AdhanSound, s.DisplayLanguage, x => !RetiredAdhanSounds.Contains(x));
         CustomAdhanBox.Text = s.CustomAdhanFile;
         CustomFajrAdhanBox.Text = s.CustomFajrAdhanFile;
         AdhanToastCheck.IsChecked = s.EnableAdhanToast;
@@ -196,7 +199,7 @@ public partial class SettingsWindow : Window
         RebindEnumCombo<PrayerTimesService>(ServiceBox, code, x => x != PrayerTimesService.CSV);
         RebindEnumCombo<School>(SchoolBox, code);
         RebindEnumCombo<HighLatitudeMethod>(HighLatBox, code);
-        RebindEnumCombo<AdhanSound>(AdhanSoundBox, code);
+        RebindEnumCombo<AdhanSound>(AdhanSoundBox, code, x => !RetiredAdhanSounds.Contains(x));
         RebindEnumCombo<FixedViewMode>(ViewModeBox, code);
         RebindEnumCombo<PillLayoutMode>(PillLayoutBox, code);
         RebindEnumCombo<PillAnchor>(AnchorBox, code);

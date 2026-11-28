@@ -3,9 +3,10 @@ using AwqatSalaat.Helpers;
 namespace SimpleSalatReminder.Services;
 
 /// <summary>
-/// Built-in short notification sounds shipped under <c>Sounds/</c>.
+/// Built-in notification sounds shipped under <c>Sounds/</c>.
 /// Entries persist as relative paths in settings, so they stay back-compatible
 /// with existing user settings (custom files remain plain paths).
+/// See Sounds/AUDIO-CREDITS.md for sources and licenses.
 /// </summary>
 public static class NotificationSounds
 {
@@ -15,17 +16,19 @@ public static class NotificationSounds
 
     public static readonly IReadOnlyList<Entry> BuiltIn = new[]
     {
-        new Entry("BirdsChirping", @"Sounds\birds_chirping.mp3"),
-        new Entry("BirdTrill",     @"Sounds\notif_bird_trill.wav"),
-        new Entry("SoftBell",      @"Sounds\notif_soft_bell.wav"),
-        new Entry("DoubleDing",    @"Sounds\notif_double_ding.wav"),
-        new Entry("GlassPing",     @"Sounds\notif_glass_ping.wav"),
-        new Entry("AscendingChime",@"Sounds\notif_ascending_chime.wav"),
-        new Entry("Marimba",       @"Sounds\notif_marimba.wav"),
-        new Entry("ZenGong",       @"Sounds\notif_zen_gong.wav"),
-        new Entry("WoodTaps",      @"Sounds\notif_wood_taps.wav"),
-        new Entry("TwoTone",       @"Sounds\notif_two_tone.wav"),
-        new Entry("GentleMelody",  @"Sounds\notif_gentle_melody.wav"),
+        new Entry("QadQamatisSalah", @"Sounds\qad_qamatis_salah.mp3"),
+        new Entry("BirdsChirping",   @"Sounds\birds_chirping.mp3"),
+        new Entry("BirdsTrees",      @"Sounds\notif_birds_trees.mp3"),
+        new Entry("BirdsJungle",     @"Sounds\notif_birds_jungle.mp3"),
+        new Entry("BellPromise",     @"Sounds\notif_bell_promise.mp3"),
+        new Entry("Bell",            @"Sounds\notif_bell.mp3"),
+        new Entry("FluteMelody",     @"Sounds\notif_flute_melody.mp3"),
+        new Entry("SoftFlute",       @"Sounds\notif_soft_flute.mp3"),
+        new Entry("UpliftingFlute",  @"Sounds\notif_uplifting_flute.mp3"),
+        new Entry("GentleFlute",     @"Sounds\notif_gentle_flute.mp3"),
+        new Entry("RisingHarp",      @"Sounds\notif_rising_harp.mp3"),
+        new Entry("MusicBox",        @"Sounds\notif_music_box.mp3"),
+        new Entry("GreetingChime",   @"Sounds\notif_greeting_chime.mp3"),
     };
 
     public static string DisplayName(Entry entry, string? lang)

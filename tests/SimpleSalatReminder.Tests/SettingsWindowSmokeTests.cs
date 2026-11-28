@@ -36,8 +36,9 @@ public class SettingsWindowSmokeTests
         Assert.Equal("BirdsChirping", birds.Key);
 
         // Users who once browsed to a shipped file as an absolute path keep their built-in pick
-        var absolute = AwqatSalaat.Helpers.FileHelper.AbsolutePath(@"Sounds\notif_soft_bell.wav");
-        Assert.Same(NotificationSounds.BuiltIn[2], NotificationSounds.FindByPath(absolute));
+        var entry = NotificationSounds.BuiltIn.Single(e => e.Key == "SoftFlute");
+        var absolute = AwqatSalaat.Helpers.FileHelper.AbsolutePath(entry.RelativePath);
+        Assert.Same(entry, NotificationSounds.FindByPath(absolute));
 
         // Anything else stays a custom file
         Assert.Null(NotificationSounds.FindByPath(@"C:\My Sounds\my_adhan.mp3"));

@@ -24,6 +24,10 @@ namespace AwqatSalaat.Helpers
                         : @"Sounds\Sheikh Nasser Al-Qatami.mp3";
                 case AdhanSound.AbdulMajeedAlSuraihi:
                     return @"Sounds\Abdul Majeed Al-Suraihi.mp3";
+                case AdhanSound.AllahuAkbar:
+                    return @"Sounds\allahu_akbar.mp3";
+                case AdhanSound.AllahuAkbarDouble:
+                    return @"Sounds\allahu_akbar_double.mp3";
             }
 
             return currentFile;
@@ -47,6 +51,10 @@ namespace AwqatSalaat.Helpers
                     return AdhanSound.NasserAlQatami;
                 case @"Sounds\Abdul Majeed Al-Suraihi.mp3":
                     return AdhanSound.AbdulMajeedAlSuraihi;
+                case @"Sounds\allahu_akbar.mp3":
+                    return AdhanSound.AllahuAkbar;
+                case @"Sounds\allahu_akbar_double.mp3":
+                    return AdhanSound.AllahuAkbarDouble;
             }
 
             return AdhanSound.Custom;

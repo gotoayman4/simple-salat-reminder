@@ -361,6 +361,7 @@
                                 <RowDefinition Height="34"/>
                                 <RowDefinition Height="34"/>
                                 <RowDefinition Height="34"/>
+                                <RowDefinition Height="44"/>
                             </Grid.RowDefinitions>
 
                             <TextBlock x:Name="ThemeLabel" Text="Theme" VerticalAlignment="Center"/>
