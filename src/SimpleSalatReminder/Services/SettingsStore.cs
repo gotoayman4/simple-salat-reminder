@@ -16,8 +16,13 @@ public static class SettingsStore
         Converters = { new JsonStringEnumConverter() }
     };
 
+    private static int _legacyMigrated;
+
+    // Velopack owns %LocalAppData%\SimpleSalatReminder (the installer recreates that
+    // root on install/overwrite), so user data must live outside it — Roaming is the
+    // conventional per-user location for app settings.
     public static string AppDataDir { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         "SimpleSalatReminder");
 
     public static string SettingsPath => Path.Combine(AppDataDir, "settings.json");
@@ -25,6 +30,7 @@ public static class SettingsStore
 
     public static AppSettings Load()
     {
+        MigrateLegacyData();
         Directory.CreateDirectory(AppDataDir);
 
         if (!File.Exists(SettingsPath))
@@ -55,6 +61,7 @@ public static class SettingsStore
 
     public static void Save(AppSettings settings)
     {
+        MigrateLegacyData();
         Directory.CreateDirectory(AppDataDir);
         var json = JsonSerializer.Serialize(settings, JsonOptions);
         File.WriteAllText(SettingsPath, json);
@@ -64,6 +71,7 @@ public static class SettingsStore
     {
         try
         {
+            MigrateLegacyData();
             Directory.CreateDirectory(AppDataDir);
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(data);
             File.WriteAllText(CachePath, json);
@@ -78,6 +86,7 @@ public static class SettingsStore
     {
         try
         {
+            MigrateLegacyData();
             if (!File.Exists(CachePath)) return null;
             var json = File.ReadAllText(CachePath);
             return Newtonsoft.Json.JsonConvert.DeserializeObject<ServiceData>(json);
@@ -85,6 +94,35 @@ public static class SettingsStore
         catch
         {
             return null;
+        }
+    }
+
+    /// <summary>
+    /// One-time best-effort copy of any pre-0.1.0 data files from the legacy
+    /// LocalAppData location into the Roaming location.
+    /// </summary>
+    private static void MigrateLegacyData()
+    {
+        if (Interlocked.Exchange(ref _legacyMigrated, 1) == 1) return;
+        try
+        {
+            var legacyDir = Path.Combine(
+                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "SimpleSalatReminder");
+            foreach (var name in new[] { "settings.json", "prayer-cache.json" })
+            {
+                var src = Path.Combine(legacyDir, name);
+                var dst = Path.Combine(AppDataDir, name);
+                if (File.Exists(src) && !File.Exists(dst))
+                {
+                    Directory.CreateDirectory(AppDataDir);
+                    File.Copy(src, dst, overwrite: false);
+                }
+            }
+        }
+        catch
+        {
+            // Migration is best-effort; defaults apply if it fails.
         }
     }
 
