@@ -8,10 +8,18 @@ never reused once released.
 ## [0.2.2] - 2026-11-29
 
 ### Added
+- Ten built-in notification sounds (real 5–10 second clips) plus test/stop buttons for every sound in Settings.
+- "Allahu Akbar (short)" and "قد قامت الصلاة" clips for the Adhan and Iqamah sections.
 - Three real doubled-takbir Adhan recordings (الله أكبر مزدوجة) in the Adhan sound picker: Allahu Akbar (double 1), (double 2) and (double 3), localized in English and Arabic.
+- Color swatches in the appearance color pickers.
 
 ### Changed
 - The "قد قامت الصلاة" Iqamah clip is now a clean recording from the Makkah muazzin (both calls, clearly trimmed) — replaces the previous muffled clip.
+- The legacy "Adhan Melody 1/2" options are retired from the picker; existing selections now use Sheikh Nasser Al-Qatami's adhan.
+- Installs still on the old default now pick up "قد قامت الصلاة" as the Iqamah sound (one-time migration), and sound paths pointing at retired built-in clips are repaired to their section's default automatically.
+
+### Fixed
+- The "reset colors" action now restores the correct defaults.
 
 ## [0.2.1] - 2026-11-28
 
