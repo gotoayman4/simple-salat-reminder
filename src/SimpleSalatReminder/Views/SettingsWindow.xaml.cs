@@ -31,7 +31,7 @@ public partial class SettingsWindow : Window
     private const string CustomSoundOption = "__custom__";
 
     /// <summary>Retired from the Adhan Voice dropdown (files no longer ship); stored selections are remapped on load.</summary>
-    private static readonly AdhanSound[] RetiredAdhanSounds = [AdhanSound.Adhan1, AdhanSound.Adhan2];
+    private static readonly AdhanSound[] RetiredAdhanSounds = [AdhanSound.Adhan1, AdhanSound.Adhan2, AdhanSound.AllahuAkbarDouble];
 
     private static readonly string[] PresetColorHexes =
     [

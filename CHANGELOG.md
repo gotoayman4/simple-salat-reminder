@@ -5,6 +5,14 @@ All notable changes to Simple Salat Reminder are documented here. Format follows
 workflow refuses to publish a version that has no entry here, and a version is
 never reused once released.
 
+## [0.2.2] - 2026-11-29
+
+### Added
+- Three real doubled-takbir Adhan recordings (الله أكبر مزدوجة) in the Adhan sound picker: Allahu Akbar (double 1), (double 2) and (double 3), localized in English and Arabic.
+
+### Changed
+- The "قد قامت الصلاة" Iqamah clip is now a clean recording from the Makkah muazzin (both calls, clearly trimmed) — replaces the previous muffled clip.
+
 ## [0.2.1] - 2026-11-28
 
 ### Changed

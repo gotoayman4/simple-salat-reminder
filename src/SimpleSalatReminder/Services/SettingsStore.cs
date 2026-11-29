@@ -58,6 +58,13 @@ public static class SettingsStore
                 loaded.AdhanSound = AdhanSound.NasserAlQatami;
             }
 
+            // The synthetic double-takbir clip was retired (replaced by three real
+            // recordings); stored selections remap to the first real variant.
+            if (loaded.AdhanSound is AdhanSound.AllahuAkbarDouble)
+            {
+                loaded.AdhanSound = AdhanSound.AllahuAkbarDouble1;
+            }
+
             NormalizeSoundPaths(loaded);
 
             return loaded;

@@ -28,6 +28,12 @@ namespace AwqatSalaat.Helpers
                     return @"Sounds\allahu_akbar.mp3";
                 case AdhanSound.AllahuAkbarDouble:
                     return @"Sounds\allahu_akbar_double.mp3";
+                case AdhanSound.AllahuAkbarDouble1:
+                    return @"Sounds\azan.mp3";
+                case AdhanSound.AllahuAkbarDouble2:
+                    return @"Sounds\azan_short.mp3";
+                case AdhanSound.AllahuAkbarDouble3:
+                    return @"Sounds\allahu_akbar_long.mp3";
             }
 
             return currentFile;
@@ -55,6 +61,12 @@ namespace AwqatSalaat.Helpers
                     return AdhanSound.AllahuAkbar;
                 case @"Sounds\allahu_akbar_double.mp3":
                     return AdhanSound.AllahuAkbarDouble;
+                case @"Sounds\azan.mp3":
+                    return AdhanSound.AllahuAkbarDouble1;
+                case @"Sounds\azan_short.mp3":
+                    return AdhanSound.AllahuAkbarDouble2;
+                case @"Sounds\allahu_akbar_long.mp3":
+                    return AdhanSound.AllahuAkbarDouble3;
             }
 
             return AdhanSound.Custom;

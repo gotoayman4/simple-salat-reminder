@@ -24,13 +24,21 @@ redistributed as standalone audio).
 | `notif_birds_trees.mp3` | Little birds singing in the trees (sfx #17) | 0:08 |
 | `notif_birds_jungle.mp3` | Birds chirping in the jungle (sfx #2433) | 0:06 |
 
-## Short phrases (CC0 / public domain)
+## Short phrases
 
 | File | Source | License | Notes |
 |---|---|---|---|
 | `allahu_akbar.mp3` | [Freesound #469705 "Allahu Akbar" by florianreichelt](https://freesound.org/people/florianreichelt/sounds/469705/) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Single takbir, trimmed from the original clip |
-| `allahu_akbar_double.mp3` | Derived from the same CC0 clip | CC0 | Takbir repeated twice with a short pause |
-| `qad_qamatis_salah.mp3` | [Wikimedia Commons "File:Iqamah.ogg"](https://commons.wikimedia.org/wiki/File:Iqamah.ogg) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Final phrase of a full iqamah recitation, trimmed |
+| ~~`allahu_akbar_double.mp3`~~ | Derived from the same CC0 clip | CC0 | **RETIRED 2026-11-29** — synthetic repeat sounded wrong; replaced by the three owner-provided recordings below (stored selections remap to double 1) |
+| `qad_qamatis_salah.mp3` | [Archive.org "Iqamah -Makkah"](https://archive.org/details/Iqamah-makkah) — full iqamah by Shaykh Ahmad Abdullah Basnawy (Makkah muazzin) | [CC Public Domain Dedication](https://creativecommons.org/licenses/publicdomain/1.0/) | قد قامت الصلاة (called twice), trimmed 56.15–64.80s of the recording; word boundaries verified by transcription |
+
+## Owner-provided (2026-11-29)
+
+| File | Notes |
+|---|---|
+| `azan.mp3` | Doubled takbir (الله أكبر مزدوجة) recording 1 — provided by the project owner; source/license not recorded |
+| `azan_short.mp3` | Doubled takbir recording 2 — provided by the project owner; source/license not recorded |
+| `allahu_akbar_long.mp3` | Doubled takbir recording 3 — provided by the project owner; source/license not recorded |
 
 ## Pre-existing (upstream Awqat Salaat)
 

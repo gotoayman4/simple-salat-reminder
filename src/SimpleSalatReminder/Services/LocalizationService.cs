@@ -55,6 +55,9 @@ public static class LocalizationService
         ["Enum.AdhanSound.AbdulMajeedAlSuraihi"] = "Abdul Majeed Al-Suraihi",
         ["Enum.AdhanSound.AllahuAkbar"] = "Allahu Akbar (short)",
         ["Enum.AdhanSound.AllahuAkbarDouble"] = "Allahu Akbar (double)",
+        ["Enum.AdhanSound.AllahuAkbarDouble1"] = "Allahu Akbar (double 1)",
+        ["Enum.AdhanSound.AllahuAkbarDouble2"] = "Allahu Akbar (double 2)",
+        ["Enum.AdhanSound.AllahuAkbarDouble3"] = "Allahu Akbar (double 3)",
         ["Enum.AdhanSound.Custom"] = "Custom File...",
 
         // Built-in notification sounds
@@ -252,6 +255,9 @@ public static class LocalizationService
         ["Enum.AdhanSound.AbdulMajeedAlSuraihi"] = "عبد المجيد السريحي",
         ["Enum.AdhanSound.AllahuAkbar"] = "الله أكبر (مفردة)",
         ["Enum.AdhanSound.AllahuAkbarDouble"] = "الله أكبر (مزدوجة)",
+        ["Enum.AdhanSound.AllahuAkbarDouble1"] = "الله أكبر (مزدوجة ١)",
+        ["Enum.AdhanSound.AllahuAkbarDouble2"] = "الله أكبر (مزدوجة ٢)",
+        ["Enum.AdhanSound.AllahuAkbarDouble3"] = "الله أكبر (مزدوجة ٣)",
         ["Enum.AdhanSound.Custom"] = "ملف مخصص...",
 
         ["Sound.CustomFile"] = "ملف مخصص...",

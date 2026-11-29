@@ -9,6 +9,9 @@
         AbdulMajeedAlSuraihi = 4,
         AllahuAkbar = 5,
         AllahuAkbarDouble = 6,
+        AllahuAkbarDouble1 = 7,
+        AllahuAkbarDouble2 = 8,
+        AllahuAkbarDouble3 = 9,
 
         Custom = int.MaxValue,
     }
