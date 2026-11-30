@@ -6,9 +6,11 @@
         Background="Transparent"
         Topmost="True"
         ShowInTaskbar="False"
+        ShowActivated="False"
         ResizeMode="NoResize"
         SizeToContent="WidthAndHeight"
         SourceInitialized="Window_SourceInitialized"
+        Closing="Window_Closing"
         PreviewMouseLeftButtonDown="Root_MouseDown"
         PreviewMouseMove="Root_MouseMove"
         PreviewMouseLeftButtonUp="Root_MouseUp">

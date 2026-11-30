@@ -1,4 +1,5 @@
 using AwqatSalaat.Helpers;
+using Microsoft.Win32;
 using SimpleSalatReminder.Helpers;
 using SimpleSalatReminder.Models;
 using SimpleSalatReminder.Services;
@@ -15,6 +16,8 @@ public partial class MiniPillWindow : Window
     private bool _isMouseDown;
     private bool _didDrag;
     private bool _positionInitialized;
+    private bool _allowClose;
+    private Rect _lastWorkArea;
 
     public event Action? FlyoutRequested;
     public event Action? SettingsRequested;
@@ -31,6 +34,30 @@ public partial class MiniPillWindow : Window
                 ApplyAnchorPosition();
             }
         };
+        SystemEvents.DisplaySettingsChanged += OnDisplaySettingsChanged;
+        Closed += (_, _) => SystemEvents.DisplaySettingsChanged -= OnDisplaySettingsChanged;
+    }
+
+    internal void AllowClose() => _allowClose = true;
+
+    private void Window_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
+    {
+        if (!_allowClose)
+        {
+            e.Cancel = true;
+        }
+    }
+
+    private void OnDisplaySettingsChanged(object? sender, EventArgs e)
+    {
+        Dispatcher.BeginInvoke(() =>
+        {
+            EnsureVisiblePosition(forceReanchor: true);
+            if (IsVisible)
+            {
+                AppHelpers.EnsureTopmostNoActivate(this, force: true);
+            }
+        });
     }
 
     private void Window_SourceInitialized(object? sender, EventArgs e)
@@ -57,8 +84,30 @@ public partial class MiniPillWindow : Window
             return;
         }
 
-        if (!IsVisible) Show();
-        if (!_positionInitialized) ApplyAnchorPosition();
+        if (!IsVisible)
+        {
+            Show();
+            AppHelpers.EnsureTopmostNoActivate(this, force: true);
+        }
+        else if (WindowState != WindowState.Normal)
+        {
+            WindowState = WindowState.Normal;
+            AppHelpers.EnsureTopmostNoActivate(this, force: true);
+        }
+        else
+        {
+            AppHelpers.EnsureTopmostNoActivate(this, force: false);
+        }
+
+        if (!_positionInitialized)
+        {
+            ApplyAnchorPosition();
+            _positionInitialized = true;
+        }
+        else
+        {
+            EnsureVisiblePosition(forceReanchor: false);
+        }
 
         FlowDirection = LocaleManager.Default.CurrentCulture.TextInfo.IsRightToLeft
             ? System.Windows.FlowDirection.RightToLeft
@@ -153,6 +202,7 @@ public partial class MiniPillWindow : Window
     {
         var ui = _controller.Settings.Appearance;
         var wa = SystemParameters.WorkArea;
+        _lastWorkArea = wa;
         const double margin = 12;
 
         var w = ActualWidth > 0 ? ActualWidth : 150;
@@ -181,6 +231,50 @@ public partial class MiniPillWindow : Window
                 Top = wa.Bottom - h - margin;
                 break;
         }
+    }
+
+    private void EnsureVisiblePosition(bool forceReanchor)
+    {
+        var ui = _controller.Settings.Appearance;
+        var wa = SystemParameters.WorkArea;
+
+        if (ui.Anchor != PillAnchor.Custom)
+        {
+            if (forceReanchor || wa != _lastWorkArea)
+            {
+                ApplyAnchorPosition();
+            }
+            return;
+        }
+
+        var w = ActualWidth > 0 ? ActualWidth : 150;
+        var h = ActualHeight > 0 ? ActualHeight : 48;
+        if (NeedsVirtualScreenRescue(
+                Left, Top, w, h,
+                SystemParameters.VirtualScreenLeft,
+                SystemParameters.VirtualScreenTop,
+                SystemParameters.VirtualScreenWidth,
+                SystemParameters.VirtualScreenHeight))
+        {
+            Left = Math.Clamp(double.IsNaN(Left) ? wa.Right - w - 12 : Left, wa.Left, Math.Max(wa.Left, wa.Right - w));
+            Top = Math.Clamp(double.IsNaN(Top) ? wa.Bottom - h - 12 : Top, wa.Top, Math.Max(wa.Top, wa.Bottom - h));
+            ui.CustomLeft = Left;
+            ui.CustomTop = Top;
+        }
+    }
+
+    internal static bool NeedsVirtualScreenRescue(
+        double left, double top, double width, double height,
+        double vLeft, double vTop, double vWidth, double vHeight)
+    {
+        if (double.IsNaN(left) || double.IsNaN(top)) return true;
+        const double minOverlap = 24;
+        var reqX = Math.Min(minOverlap, Math.Max(1, width));
+        var reqY = Math.Min(minOverlap, Math.Max(1, height));
+        return left + width < vLeft + reqX
+            || left > vLeft + vWidth - reqX
+            || top + height < vTop + reqY
+            || top > vTop + vHeight - reqY;
     }
 
     private void Root_MouseDown(object sender, MouseButtonEventArgs e)

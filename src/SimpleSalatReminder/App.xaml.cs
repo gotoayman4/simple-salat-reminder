@@ -161,6 +161,7 @@ public partial class App : System.Windows.Application
 
     private void ExitApp()
     {
+        _miniPill?.AllowClose();
         _tray?.Dispose();
         _controller?.Dispose();
         _singleInstanceMutex?.Dispose();
@@ -182,6 +183,7 @@ public partial class App : System.Windows.Application
 
     protected override void OnExit(ExitEventArgs e)
     {
+        _miniPill?.AllowClose();
         _tray?.Dispose();
         _controller?.Dispose();
         _updateService?.Dispose();
