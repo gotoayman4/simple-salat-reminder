@@ -5,6 +5,25 @@ All notable changes to Simple Salat Reminder are documented here. Format follows
 workflow refuses to publish a version that has no entry here, and a version is
 never reused once released.
 
+## [0.2.3] - 2026-11-30
+
+### Added
+- Location setup now has its own settings tab ("Location & Calculation" / "الموقع والحساب"), separate from the general preferences.
+- Fresh installs auto-detect your country and city on first launch (5-second limit), set the matching calculation method, and fall back to the Doha reference when offline or when permission is declined.
+- The City field is an editable dropdown with suggested cities per country (Qatar, Saudi Arabia, UAE, Kuwait, Bahrain, Oman, Egypt, Turkey, Maghreb, Malaysia, Indonesia, Pakistan, India, Bangladesh, UK, US, Canada, France, Germany) alongside the existing Search City action.
+- A QCH (Qatar Calendar House) city picker that appears only when that provider is selected.
+- Every calculation method is shown by its proper name in both languages (for example "Umm Al-Qura University, Makkah" / "جامعة أم القرى، مكة المكرمة") instead of a raw identifier, sorted alphabetically.
+
+### Changed
+- New installations default to the Qatar Calendar House provider with Doha; picking a country other than Qatar switches the provider to the offline calculator automatically.
+- After Isha the countdown now moves on to tomorrow's Fajr instead of sticking: single-day providers reuse today's timings for tomorrow, and monthly providers pull next month's schedule on the last day of the month.
+
+### Fixed
+- The floating mini-pill keeps its always-on-top position: it regains topmost status when Windows or another topmost app strips it, and it un-minimizes itself on the next update.
+- The mini-pill re-anchors after any display change (resolution, monitor connected/disconnected, docking) and is pulled back on-screen when it ends up outside every monitor, while a position you chose on a second monitor is preserved.
+- Fullscreen auto-hide no longer mistakes a maximized window for fullscreen, and correctly detects true fullscreen games, video presentations and the lock screen.
+- An accidental Alt+F4 on the mini-pill no longer destroys the floating view (hide it from the tray menu instead), and exiting the app from the tray now closes the pill for good.
+
 ## [0.2.2] - 2026-11-29
 
 ### Added
