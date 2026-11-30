@@ -2,6 +2,7 @@ using AwqatSalaat.Data;
 using AwqatSalaat.Helpers;
 using AwqatSalaat.Services.Methods;
 using AwqatSalaat.Services.Nominatim;
+using AwqatSalaat.Services.QCH;
 using SimpleSalatReminder.Helpers;
 using SimpleSalatReminder.Models;
 using SimpleSalatReminder.Services;
@@ -80,6 +81,7 @@ public partial class SettingsWindow : Window
 
         CountryBox.ItemsSource = CountriesProvider.GetCountries();
         CountryBox.SelectedValue = s.CountryCode;
+        PopulateCityOptions(s.CountryCode, s.City);
         CityBox.Text = s.City;
         LatBox.Text = s.Latitude.ToString(CultureInfo.InvariantCulture);
         LonBox.Text = s.Longitude.ToString(CultureInfo.InvariantCulture);
@@ -89,8 +91,11 @@ public partial class SettingsWindow : Window
 
         BindEnumCombo(ServiceBox, s.Service, s.DisplayLanguage, x => x != PrayerTimesService.CSV);
 
-        MethodBox.ItemsSource = CalculationMethod.AvailableMethods;
-        MethodBox.SelectedValue = s.CalculationMethodId;
+        QchCityBox.ItemsSource = QchCities.Cities;
+        QchCityBox.SelectedValue = s.QchCity;
+        UpdateQchCityVisibility();
+
+        BindMethodCombo(LocationLookupService.NormalizeMethodId(s.CalculationMethodId), s.DisplayLanguage);
 
         BindEnumCombo(SchoolBox, s.School, s.DisplayLanguage);
         BindEnumCombo(HighLatBox, s.HighLatitudeMethod, s.DisplayLanguage);
@@ -182,6 +187,7 @@ public partial class SettingsWindow : Window
         CancelBtn.Content = LocalizationService.Get("Common.Cancel", code);
 
         TabGeneral.Header = LocalizationService.Get("Tab.General", code);
+        TabLocation.Header = LocalizationService.Get("Tab.Location", code);
         TabReminders.Header = LocalizationService.Get("Tab.Reminders", code);
         TabAppearance.Header = LocalizationService.Get("Tab.Appearance", code);
 
@@ -197,6 +203,7 @@ public partial class SettingsWindow : Window
 
         RebindEnumCombo<CalendarType>(CalendarBox, code);
         RebindEnumCombo<PrayerTimesService>(ServiceBox, code, x => x != PrayerTimesService.CSV);
+        RebindMethodCombo(code);
         RebindEnumCombo<School>(SchoolBox, code);
         RebindEnumCombo<HighLatitudeMethod>(HighLatBox, code);
         RebindEnumCombo<AdhanSound>(AdhanSoundBox, code, x => !RetiredAdhanSounds.Contains(x));
@@ -221,6 +228,7 @@ public partial class SettingsWindow : Window
 
         SvcHeaderText.Text = LocalizationService.Get("Svc.Header", code);
         ProviderLabel.Text = LocalizationService.Get("Svc.Provider", code);
+        QchCityLabel.Text = LocalizationService.Get("Svc.QchCity", code);
         MethodLabel.Text = LocalizationService.Get("Svc.Method", code);
         SchoolLabel.Text = LocalizationService.Get("Svc.School", code);
         HighLatLabel.Text = LocalizationService.Get("Svc.HighLat", code);
@@ -330,6 +338,25 @@ public partial class SettingsWindow : Window
         BindEnumCombo(box, current, lang, filter);
     }
 
+    private void BindMethodCombo(string selectedId, string? lang)
+    {
+        var items = CalculationMethod.AvailableMethods
+            .Select(m => new { Value = m.Id, Label = LocalizationService.Get($"Method.{m.Id}", lang) })
+            .OrderBy(x => x.Label, StringComparer.CurrentCultureIgnoreCase)
+            .ToList();
+
+        MethodBox.DisplayMemberPath = "Label";
+        MethodBox.SelectedValuePath = "Value";
+        MethodBox.ItemsSource = items;
+        MethodBox.SelectedValue = LocationLookupService.NormalizeMethodId(selectedId);
+    }
+
+    private void RebindMethodCombo(string? lang)
+    {
+        var current = MethodBox.SelectedValue?.ToString() ?? "MAKKAH";
+        BindMethodCombo(current, lang);
+    }
+
     private void LanguageBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
     {
         if (_isInitializing) return;
@@ -343,8 +370,82 @@ public partial class SettingsWindow : Window
         if (!string.IsNullOrWhiteSpace(cc))
         {
             MethodBox.SelectedValue = LocationLookupService.SuggestMethodForCountry(cc);
+            PopulateCityOptions(cc, CityBox.Text.Trim());
+            if (!string.Equals(cc, "QA", StringComparison.OrdinalIgnoreCase)
+                && ServiceBox.SelectedValue is PrayerTimesService.QCH)
+            {
+                ServiceBox.SelectedValue = PrayerTimesService.Local;
+            }
             _coordsResolvedForCity = false;
         }
+    }
+
+    private void ServiceBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (_isInitializing) return;
+        UpdateQchCityVisibility();
+    }
+
+    private void CityBox_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+    {
+        if (_isInitializing) return;
+        if (CityBox.SelectedItem is string picked && !string.IsNullOrWhiteSpace(picked))
+        {
+            if (!string.Equals(picked, _resolvedCity, StringComparison.OrdinalIgnoreCase))
+            {
+                _coordsResolvedForCity = false;
+            }
+            UpdateLocationSummary();
+        }
+    }
+
+    private void PopulateCityOptions(string? countryCode, string? currentCity = null, IReadOnlyList<string>? detectedOptions = null)
+    {
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var items = new List<string>();
+
+        if (!string.IsNullOrWhiteSpace(currentCity) && seen.Add(currentCity.Trim()))
+        {
+            items.Add(currentCity.Trim());
+        }
+
+        if (detectedOptions is not null)
+        {
+            foreach (var opt in detectedOptions)
+            {
+                if (!string.IsNullOrWhiteSpace(opt) && seen.Add(opt.Trim()))
+                {
+                    items.Add(opt.Trim());
+                }
+            }
+        }
+
+        foreach (var opt in LocationLookupService.GetSuggestedCitiesForCountry(countryCode))
+        {
+            if (!string.IsNullOrWhiteSpace(opt) && seen.Add(opt.Trim()))
+            {
+                items.Add(opt.Trim());
+            }
+        }
+
+        var prevText = CityBox.Text;
+        CityBox.ItemsSource = items;
+        if (!string.IsNullOrWhiteSpace(currentCity))
+        {
+            CityBox.Text = currentCity;
+        }
+        else if (!string.IsNullOrWhiteSpace(prevText))
+        {
+            CityBox.Text = prevText;
+        }
+    }
+
+    private void UpdateQchCityVisibility()
+    {
+        var isQch = ServiceBox.SelectedValue is PrayerTimesService.QCH;
+        var vis = isQch ? Visibility.Visible : Visibility.Collapsed;
+        QchCityLabel.Visibility = vis;
+        QchCityBox.Visibility = vis;
     }
 
     private async void AutoDetect_Click(object sender, RoutedEventArgs e)
@@ -358,19 +459,34 @@ public partial class SettingsWindow : Window
             var detected = await LocationLookupService.AutoDetectAsync();
             if (detected is not null)
             {
-                if (!string.IsNullOrWhiteSpace(detected.CountryCode))
+                _isInitializing = true;
+                try
                 {
-                    CountryBox.SelectedValue = detected.CountryCode;
-                    MethodBox.SelectedValue = LocationLookupService.SuggestMethodForCountry(detected.CountryCode);
-                }
+                    if (!string.IsNullOrWhiteSpace(detected.CountryCode))
+                    {
+                        CountryBox.SelectedValue = detected.CountryCode;
+                        MethodBox.SelectedValue = LocationLookupService.SuggestMethodForCountry(detected.CountryCode);
+                        if (!string.Equals(detected.CountryCode, "QA", StringComparison.OrdinalIgnoreCase)
+                            && ServiceBox.SelectedValue is PrayerTimesService.QCH)
+                        {
+                            ServiceBox.SelectedValue = PrayerTimesService.Local;
+                            UpdateQchCityVisibility();
+                        }
+                    }
 
-                CityBox.Text = detected.City;
-                LatBox.Text = detected.Latitude.ToString(CultureInfo.InvariantCulture);
-                LonBox.Text = detected.Longitude.ToString(CultureInfo.InvariantCulture);
-                _resolvedCity = detected.City;
-                _coordsResolvedForCity = true;
-                SearchStatusText.Text = detected.DisplayName;
-                UpdateLocationSummary();
+                    PopulateCityOptions(detected.CountryCode, detected.City, detected.CityOptions);
+                    CityBox.Text = detected.City;
+                    LatBox.Text = detected.Latitude.ToString(CultureInfo.InvariantCulture);
+                    LonBox.Text = detected.Longitude.ToString(CultureInfo.InvariantCulture);
+                    _resolvedCity = detected.City;
+                    _coordsResolvedForCity = true;
+                    SearchStatusText.Text = detected.DisplayName;
+                    UpdateLocationSummary();
+                }
+                finally
+                {
+                    _isInitializing = false;
+                }
             }
             else
             {
@@ -435,24 +551,38 @@ public partial class SettingsWindow : Window
 
     private void ApplyPlace(Place place)
     {
-        LatBox.Text = place.Latitude.ToString(CultureInfo.InvariantCulture);
-        LonBox.Text = place.Longitude.ToString(CultureInfo.InvariantCulture);
-
-        if (!string.IsNullOrWhiteSpace(place.Address?.CountryCode))
+        _isInitializing = true;
+        try
         {
-            var cc = place.Address.CountryCode.ToUpperInvariant();
-            CountryBox.SelectedValue = cc;
-            MethodBox.SelectedValue = LocationLookupService.SuggestMethodForCountry(cc);
-        }
+            LatBox.Text = place.Latitude.ToString(CultureInfo.InvariantCulture);
+            LonBox.Text = place.Longitude.ToString(CultureInfo.InvariantCulture);
 
-        if (!string.IsNullOrWhiteSpace(place.DisplayName))
+            var cc = place.Address?.CountryCode?.ToUpperInvariant();
+            if (!string.IsNullOrWhiteSpace(cc))
+            {
+                CountryBox.SelectedValue = cc;
+                MethodBox.SelectedValue = LocationLookupService.SuggestMethodForCountry(cc);
+                if (!string.Equals(cc, "QA", StringComparison.OrdinalIgnoreCase)
+                    && ServiceBox.SelectedValue is PrayerTimesService.QCH)
+                {
+                    ServiceBox.SelectedValue = PrayerTimesService.Local;
+                    UpdateQchCityVisibility();
+                }
+            }
+
+            var city = LocationLookupService.ExtractCityName(place);
+            var options = LocationLookupService.ExtractCityOptions(place, cc);
+            PopulateCityOptions(cc ?? CountryBox.SelectedValue?.ToString(), city, options);
+            CityBox.Text = city;
+
+            _resolvedCity = city;
+            _coordsResolvedForCity = true;
+            UpdateLocationSummary();
+        }
+        finally
         {
-            CityBox.Text = place.DisplayName.Split(',')[0].Trim();
+            _isInitializing = false;
         }
-
-        _resolvedCity = CityBox.Text.Trim();
-        _coordsResolvedForCity = true;
-        UpdateLocationSummary();
     }
 
     private void UpdateLocationSummary()
@@ -703,7 +833,7 @@ public partial class SettingsWindow : Window
         try
         {
             var s = _controller.Settings;
-            var prevServiceKey = (s.Service, s.LocationDetection, s.CountryCode, s.City, s.Latitude, s.Longitude, s.CalculationMethodId, s.School, s.HighLatitudeMethod);
+            var prevServiceKey = (s.Service, s.QchCity, s.LocationDetection, s.CountryCode, s.City, s.Latitude, s.Longitude, s.CalculationMethodId, s.School, s.HighLatitudeMethod);
 
             var typedCity = CityBox.Text.Trim();
             var selectedCountry = CountryBox.SelectedValue?.ToString() ?? s.CountryCode;
@@ -731,8 +861,9 @@ public partial class SettingsWindow : Window
             s.HijriAdjustment = int.TryParse(HijriAdjBox.Text, out var hadj) ? Math.Clamp(hadj, -2, 2) : 0;
             s.LaunchOnWindowsStartup = StartupCheck.IsChecked == true;
 
-            s.Service = ServiceBox.SelectedValue is PrayerTimesService pts ? pts : PrayerTimesService.Local;
-            s.CalculationMethodId = MethodBox.SelectedValue?.ToString() ?? "Makkah";
+            s.Service = ServiceBox.SelectedValue is PrayerTimesService pts ? pts : PrayerTimesService.QCH;
+            s.QchCity = QchCityBox.SelectedValue is int qid ? qid : 3;
+            s.CalculationMethodId = LocationLookupService.NormalizeMethodId(MethodBox.SelectedValue?.ToString());
             s.School = SchoolBox.SelectedValue is School sch ? sch : School.Standard;
             s.HighLatitudeMethod = HighLatBox.SelectedValue is HighLatitudeMethod hlm ? hlm : HighLatitudeMethod.Default;
             s.LocationDetection = LocationDetectionMode.ByQuery;
@@ -790,7 +921,7 @@ public partial class SettingsWindow : Window
             s.Appearance.IqamahColorHex = _iqamahColorHex;
             s.Appearance.PreIqamahColorHex = _preIqamahColorHex;
 
-            var nextServiceKey = (s.Service, s.LocationDetection, s.CountryCode, s.City, s.Latitude, s.Longitude, s.CalculationMethodId, s.School, s.HighLatitudeMethod);
+            var nextServiceKey = (s.Service, s.QchCity, s.LocationDetection, s.CountryCode, s.City, s.Latitude, s.Longitude, s.CalculationMethodId, s.School, s.HighLatitudeMethod);
             var serviceChanged = prevServiceKey != nextServiceKey;
 
             await _controller.ApplySettingsAsync(s, serviceChanged);

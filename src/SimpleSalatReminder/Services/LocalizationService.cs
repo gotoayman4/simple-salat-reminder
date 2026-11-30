@@ -116,7 +116,8 @@ public static class LocalizationService
         ["Flyout.ConfigureHint"] = "Open Settings to configure location.",
 
         // Settings Tabs
-        ["Tab.General"] = "General & Location",
+        ["Tab.General"] = "General",
+        ["Tab.Location"] = "Location & Calculation",
         ["Tab.Reminders"] = "Reminders & Iqamah",
         ["Tab.Appearance"] = "Fixed View & Appearance",
 
@@ -136,6 +137,7 @@ public static class LocalizationService
         ["Error.Generic"] = "Could not load prayer times. Check your internet connection, or open Settings → Prayer Times Service to choose another provider.",
         ["Svc.Header"] = "Prayer Times Service",
         ["Svc.Provider"] = "Service Provider",
+        ["Svc.QchCity"] = "QCH City",
         ["Svc.Method"] = "Calculation Method",
         ["Svc.School"] = "Juristic School (Asr)",
         ["Svc.HighLat"] = "High Latitude Rule",
@@ -203,6 +205,29 @@ public static class LocalizationService
         ["App.PreIqamahColor"] = "Pre-Iqamah Color",
         ["App.SwatchTooltip"] = "Click to choose a color",
         ["App.ResetColors"] = "Reset colors to defaults",
+
+        // Calculation Methods
+        ["Method.ALGERIA"] = "Algerian Minister of Religious Affairs and Wakfs",
+        ["Method.DUBAI"] = "Dubai",
+        ["Method.EGYPT"] = "Egyptian General Authority of Survey",
+        ["Method.FRANCE"] = "Union Des Organisations Islamiques De France",
+        ["Method.GERMANY"] = "Germany",
+        ["Method.GULF"] = "Gulf Region",
+        ["Method.ISNA"] = "Islamic Society of North America (ISNA)",
+        ["Method.JAKIM"] = "Jabatan Kemajuan Islam Malaysia (JAKIM)",
+        ["Method.JORDAN"] = "Ministry of Awqaf, Islamic Affairs and Holy Places, Jordan",
+        ["Method.KARACHI"] = "University of Islamic Sciences, Karachi",
+        ["Method.KEMENAG"] = "Kementerian Agama Republik Indonesia",
+        ["Method.KUWAIT"] = "Kuwait",
+        ["Method.MAKKAH"] = "Umm Al-Qura University, Makkah",
+        ["Method.MOROCCO"] = "Morocco",
+        ["Method.MWL"] = "Muslim World League",
+        ["Method.PORTUGAL"] = "Comunidade Islamica de Lisboa",
+        ["Method.QATAR"] = "Qatar",
+        ["Method.RUSSIA"] = "Spiritual Administration of Muslims of Russia",
+        ["Method.SINGAPORE"] = "Majlis Ugama Islam Singapura, Singapore",
+        ["Method.TUNISIA"] = "Tunisia",
+        ["Method.TURKEY"] = "Diyanet İşleri Başkanlığı, Turkey",
     };
 
     private static readonly Dictionary<string, string> Ar = new()
@@ -311,7 +336,8 @@ public static class LocalizationService
         ["Flyout.NoSchedule"] = "لا توجد مواقيت محملة",
         ["Flyout.ConfigureHint"] = "افتح الإعدادات لتحديد الموقع.",
 
-        ["Tab.General"] = "عام والموقع",
+        ["Tab.General"] = "عام",
+        ["Tab.Location"] = "الموقع والحساب",
         ["Tab.Reminders"] = "التنبيهات والإقامة",
         ["Tab.Appearance"] = "المظهر والعرض الثابت",
 
@@ -330,6 +356,7 @@ public static class LocalizationService
         ["Error.Generic"] = "تعذر تحميل مواقيت الصلاة. تحقق من اتصالك بالإنترنت، أو افتح الإعدادات ← مصدر مواقيت الصلاة لاختيار مزود آخر.",
         ["Svc.Header"] = "مصدر مواقيت الصلاة",
         ["Svc.Provider"] = "مزود الخدمة",
+        ["Svc.QchCity"] = "مدينة دار التقويم القطري",
         ["Svc.Method"] = "طريقة الحساب",
         ["Svc.School"] = "المذهب الفقهي (العصر)",
         ["Svc.HighLat"] = "تقدير خطوط العرض العليا",
@@ -395,6 +422,29 @@ public static class LocalizationService
         ["App.PreIqamahColor"] = "لون قرب الإقامة",
         ["App.SwatchTooltip"] = "انقر لاختيار اللون",
         ["App.ResetColors"] = "إرجاع الألوان الافتراضية",
+
+        // Calculation Methods
+        ["Method.ALGERIA"] = "وزارة الشؤون الدينية والأوقاف الجزائرية",
+        ["Method.DUBAI"] = "دبي",
+        ["Method.EGYPT"] = "الهيئة المصرية العامة للمساحة",
+        ["Method.FRANCE"] = "اتحاد المنظمات الإسلامية في فرنسا",
+        ["Method.GERMANY"] = "ألمانيا",
+        ["Method.GULF"] = "منطقة الخليج",
+        ["Method.ISNA"] = "الجمعية الإسلامية لأمريكا الشمالية (ISNA)",
+        ["Method.JAKIM"] = "إدارة التنمية الإسلامية الماليزية (JAKIM)",
+        ["Method.JORDAN"] = "وزارة الأوقاف والشؤون والمقدسات الإسلامية، الأردن",
+        ["Method.KARACHI"] = "جامعة العلوم الإسلامية، كراتشي",
+        ["Method.KEMENAG"] = "وزارة الشؤون الدينية الإندونيسية",
+        ["Method.KUWAIT"] = "الكويت",
+        ["Method.MAKKAH"] = "جامعة أم القرى، مكة المكرمة",
+        ["Method.MOROCCO"] = "المغرب",
+        ["Method.MWL"] = "رابطة العالم الإسلامي",
+        ["Method.PORTUGAL"] = "الجالية الإسلامية في لشبونة، البرتغال",
+        ["Method.QATAR"] = "قطر",
+        ["Method.RUSSIA"] = "الإدارة الدينية لمسلمي روسيا",
+        ["Method.SINGAPORE"] = "المجلس الإسلامي في سنغافورة",
+        ["Method.TUNISIA"] = "تونس",
+        ["Method.TURKEY"] = "رئاسة الشؤون الدينية التركية (ديانت)",
     };
 
     public static string Get(string key, string? langOverride = null)

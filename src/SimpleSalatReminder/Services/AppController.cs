@@ -58,13 +58,53 @@ public sealed class AppController : IDisposable
         var cached = SettingsStore.LoadCache();
         if (cached?.Times?.Count > 0)
         {
+            EnsureNextDayFallback(cached.Times, DateTime.Now.Date);
             Engine.SetSchedule(cached.Times);
             UpdateLocationLabel(cached.Location);
             EvaluateNow(raiseEvents: false);
         }
 
         _timer.Start();
+
+        if (!Settings.IsConfigured)
+        {
+            await TryAutoDetectInitialLocationAsync();
+        }
+
         await RefreshAsync();
+    }
+
+    private async Task TryAutoDetectInitialLocationAsync()
+    {
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+            var detected = await LocationLookupService.AutoDetectAsync(cts.Token);
+            if (detected is null) return;
+
+            if (!string.IsNullOrWhiteSpace(detected.CountryCode))
+            {
+                Settings.CountryCode = detected.CountryCode;
+                Settings.CalculationMethodId = LocationLookupService.SuggestMethodForCountry(detected.CountryCode);
+                if (!string.Equals(detected.CountryCode, "QA", StringComparison.OrdinalIgnoreCase)
+                    && Settings.Service == PrayerTimesService.QCH)
+                {
+                    Settings.Service = PrayerTimesService.Local;
+                }
+            }
+
+            if (!string.IsNullOrWhiteSpace(detected.City))
+            {
+                Settings.City = detected.City;
+            }
+
+            Settings.Latitude = detected.Latitude;
+            Settings.Longitude = detected.Longitude;
+        }
+        catch
+        {
+            // Keep default Doha / QCH fallback if auto-detect times out or fails
+        }
     }
 
     public async Task RefreshAsync()
@@ -83,22 +123,34 @@ public sealed class AppController : IDisposable
             var data = await _dataService.FetchMonthAsync(Settings, now.Date);
             if (data.Times is { Count: > 0 })
             {
-                // If after Isha and next day is in a new month, fetch next month too
-                Engine.SetSchedule(data.Times);
-                var (snap, _) = Engine.Evaluate(now, raiseEvents: false);
-                if (snap.DisplayedDate.Month != now.Month && Settings.Service != PrayerTimesService.QCH)
+                var tomorrow = now.Date.AddDays(1);
+
+                // On the last day of the month, monthly providers don't yet include tomorrow;
+                // fetch next month's schedule so post-Isha countdown transitions to tomorrow's Fajr.
+                if (!data.Times.ContainsKey(tomorrow) && Settings.Service != PrayerTimesService.QCH)
                 {
-                    var nextMonthData = await _dataService.FetchMonthAsync(Settings, snap.DisplayedDate);
-                    if (nextMonthData.Times is { Count: > 0 })
+                    try
                     {
-                        foreach (var kv in nextMonthData.Times)
+                        var nextMonthData = await _dataService.FetchMonthAsync(Settings, tomorrow);
+                        if (nextMonthData.Times is { Count: > 0 })
                         {
-                            data.Times[kv.Key] = kv.Value;
+                            foreach (var kv in nextMonthData.Times)
+                            {
+                                data.Times[kv.Key] = kv.Value;
+                            }
                         }
-                        Engine.SetSchedule(data.Times);
+                    }
+                    catch
+                    {
+                        // Keep today's schedule and fall back to recycling today's times below.
                     }
                 }
 
+                // QCH only returns today's times (until midnight rollover); recycle today's
+                // times for tomorrow so the post-Isha countdown shows tomorrow's Fajr.
+                EnsureNextDayFallback(data.Times, now.Date);
+
+                Engine.SetSchedule(data.Times);
                 UpdateLocationLabel(data.Location);
                 EvaluateNow(raiseEvents: false);
             }
@@ -149,6 +201,17 @@ public sealed class AppController : IDisposable
         Audio.Stop();
         Engine.DismissActiveAlert(CurrentSnapshot);
         EvaluateNow(raiseEvents: false);
+    }
+
+    internal static void EnsureNextDayFallback(Dictionary<DateTime, PrayerTimes> times, DateTime today)
+    {
+        var tomorrow = today.AddDays(1);
+        if (!times.ContainsKey(tomorrow) && times.TryGetValue(today, out var todayTimes))
+        {
+            var nextDay = new PrayerTimes(todayTimes);
+            nextDay.Adjust(tomorrow);
+            times[tomorrow] = nextDay;
+        }
     }
 
     private static bool IsNetworkAvailable() => NetworkInterface.GetIsNetworkAvailable();

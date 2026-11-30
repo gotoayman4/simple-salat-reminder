@@ -51,6 +51,7 @@ public static class SettingsStore
             }
 
             loaded.Appearance ??= new AppearanceSettings();
+            loaded.CalculationMethodId = LocationLookupService.NormalizeMethodId(loaded.CalculationMethodId);
 
             // "Adhan Melody 1/2" options were retired from the UI; remap stored selections.
             if (loaded.AdhanSound is AdhanSound.Adhan1 or AdhanSound.Adhan2)

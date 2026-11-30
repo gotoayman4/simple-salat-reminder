@@ -75,14 +75,14 @@ public class AppSettings
     public bool LaunchOnWindowsStartup { get; set; } = false;
 
     // Service & Location
-    public PrayerTimesService Service { get; set; } = PrayerTimesService.Local;
+    public PrayerTimesService Service { get; set; } = PrayerTimesService.QCH;
     public LocationDetectionMode LocationDetection { get; set; } = LocationDetectionMode.ByQuery;
-    public string CountryCode { get; set; } = "SA";
-    public string City { get; set; } = "Makkah";
+    public string CountryCode { get; set; } = "QA";
+    public string City { get; set; } = "Doha";
     public string ZipCode { get; set; } = string.Empty;
-    public decimal Latitude { get; set; } = 21.4225m;
-    public decimal Longitude { get; set; } = 39.8262m;
-    public string CalculationMethodId { get; set; } = "Makkah";
+    public decimal Latitude { get; set; } = 25.3108807m;
+    public decimal Longitude { get; set; } = 51.5081812m;
+    public string CalculationMethodId { get; set; } = "QATAR";
     public School School { get; set; } = School.Standard;
     public HighLatitudeMethod HighLatitudeMethod { get; set; } = HighLatitudeMethod.Default;
     public int QchCity { get; set; } = 3;

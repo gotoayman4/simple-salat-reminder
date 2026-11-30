@@ -15,8 +15,8 @@
         </Grid.RowDefinitions>
 
         <TabControl x:Name="MainTabs">
-            <!-- TAB 1: General & Location -->
-            <TabItem x:Name="TabGeneral" Header="General &amp; Location">
+            <!-- TAB 1: General -->
+            <TabItem x:Name="TabGeneral" Header="General">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12">
                     <StackPanel>
                         <TextBlock x:Name="GenHeaderText" Text="General" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
@@ -61,11 +61,17 @@
                             <TextBlock x:Name="VersionLabel" Text="Version" Grid.Row="4" VerticalAlignment="Center" Foreground="#475569"/>
                             <TextBlock x:Name="VersionValueText" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#1E293B"/>
                         </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
 
-                        <Separator Margin="0,4,0,12"/>
+            <!-- TAB 2: Location & Calculation -->
+            <TabItem x:Name="TabLocation" Header="Location &amp; Calculation">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="12">
+                    <StackPanel>
                         <TextBlock x:Name="LocHeaderText" Text="Location" FontSize="15" FontWeight="SemiBold" Margin="0,0,0,8"/>
 
-                        <!-- Simple 1-click Auto Detect + City Search -->
+                        <!-- Simple 1-click Auto Detect + City Picker/Search -->
                         <Border Background="#EEF2FF" BorderBrush="#C7D2FE" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,0,0,10">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
@@ -88,7 +94,7 @@
                                     <ComboBox x:Name="CountryBox" Grid.Column="1" Margin="0,2" DisplayMemberPath="Name" SelectedValuePath="Code" SelectionChanged="CountryBox_SelectionChanged"/>
 
                                     <TextBlock x:Name="CityLabel" Text="City" Grid.Row="1" VerticalAlignment="Center"/>
-                                    <TextBox x:Name="CityBox" Grid.Row="1" Grid.Column="1" Margin="0,2" Padding="6,4" KeyDown="CityBox_KeyDown"/>
+                                    <ComboBox x:Name="CityBox" Grid.Row="1" Grid.Column="1" Margin="0,2" IsEditable="True" StaysOpenOnEdit="True" KeyDown="CityBox_KeyDown" SelectionChanged="CityBox_SelectionChanged"/>
                                     <Button x:Name="SearchCityBtn" Grid.Row="1" Grid.Column="2" Content="Search City" Margin="8,2,0,2" Padding="12,4" Click="SearchCity_Click"/>
                                 </Grid>
 
@@ -121,22 +127,26 @@
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="34"/>
+                                <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="34"/>
                                 <RowDefinition Height="34"/>
                                 <RowDefinition Height="34"/>
                             </Grid.RowDefinitions>
 
                             <TextBlock x:Name="ProviderLabel" Text="Service Provider" VerticalAlignment="Center"/>
-                            <ComboBox x:Name="ServiceBox" Grid.Column="1" Width="220" HorizontalAlignment="Left"/>
+                            <ComboBox x:Name="ServiceBox" Grid.Column="1" Width="220" HorizontalAlignment="Left" SelectionChanged="ServiceBox_SelectionChanged"/>
 
-                            <TextBlock x:Name="MethodLabel" Text="Calculation Method" Grid.Row="1" VerticalAlignment="Center"/>
-                            <ComboBox x:Name="MethodBox" Grid.Row="1" Grid.Column="1" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                            <TextBlock x:Name="QchCityLabel" Text="QCH City" Grid.Row="1" VerticalAlignment="Center" Visibility="Collapsed"/>
+                            <ComboBox x:Name="QchCityBox" Grid.Row="1" Grid.Column="1" Width="220" HorizontalAlignment="Left" Margin="0,2" DisplayMemberPath="Name" SelectedValuePath="CityId" Visibility="Collapsed"/>
 
-                            <TextBlock x:Name="SchoolLabel" Text="Juristic School (Asr)" Grid.Row="2" VerticalAlignment="Center"/>
-                            <ComboBox x:Name="SchoolBox" Grid.Row="2" Grid.Column="1" Width="220" HorizontalAlignment="Left"/>
+                            <TextBlock x:Name="MethodLabel" Text="Calculation Method" Grid.Row="2" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="MethodBox" Grid.Row="2" Grid.Column="1"/>
 
-                            <TextBlock x:Name="HighLatLabel" Text="High Latitude Rule" Grid.Row="3" VerticalAlignment="Center"/>
-                            <ComboBox x:Name="HighLatBox" Grid.Row="3" Grid.Column="1" Width="220" HorizontalAlignment="Left"/>
+                            <TextBlock x:Name="SchoolLabel" Text="Juristic School (Asr)" Grid.Row="3" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="SchoolBox" Grid.Row="3" Grid.Column="1" Width="220" HorizontalAlignment="Left"/>
+
+                            <TextBlock x:Name="HighLatLabel" Text="High Latitude Rule" Grid.Row="4" VerticalAlignment="Center"/>
+                            <ComboBox x:Name="HighLatBox" Grid.Row="4" Grid.Column="1" Width="220" HorizontalAlignment="Left"/>
                         </Grid>
                     </StackPanel>
                 </ScrollViewer>

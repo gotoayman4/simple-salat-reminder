@@ -65,8 +65,8 @@ public sealed class PrayerDataService
 
         request.Date = date;
         request.GetEntireMonth = getEntireMonth && settings.Service != PrayerTimesService.QCH;
-        request.Method = CalculationMethod.AvailableMethods.FirstOrDefault(m => m.Id == settings.CalculationMethodId)
-                         ?? CalculationMethod.AvailableMethods.First();
+        request.Method = CalculationMethod.AvailableMethods.FirstOrDefault(m => string.Equals(m.Id, settings.CalculationMethodId, StringComparison.OrdinalIgnoreCase))
+                         ?? CalculationMethod.AvailableMethods.First(m => m.Id == "MAKKAH");
         request.JuristicSchool = settings.School;
         request.HighLatitudeMethod = settings.HighLatitudeMethod;
 
