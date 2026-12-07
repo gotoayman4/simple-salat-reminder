@@ -5,6 +5,12 @@ All notable changes to Simple Salat Reminder are documented here. Format follows
 workflow refuses to publish a version that has no entry here, and a version is
 never reused once released.
 
+## [0.2.4] - 2026-12-07
+
+### Fixed
+- The "Stop Sound" button on the prayer reminder notification now really stops the adhan or iqamah sound. Windows hands the button click to the app on a background thread, where the audio player refused the command, so the sound kept playing.
+- The "Dismiss" button on the reminder notification now dismisses the alert reliably — it was affected by the same problem.
+
 ## [0.2.3] - 2026-11-30
 
 ### Added
