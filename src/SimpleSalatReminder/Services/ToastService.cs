@@ -15,34 +15,52 @@ public static class ToastService
         if (_initialized) return;
         _initialized = true;
 
+        // The toast shell delivers activations through a COM callback on a thread-pool (MTA) thread,
+        // never the WPF UI thread. Subscribers own UI-thread state (MediaPlayer, reminder engine,
+        // windows), so the activation has to be marshaled onto the UI dispatcher before it is handled.
+        // Init() runs on the UI thread, so the current dispatcher is the one that owns that state.
+        var dispatcher = System.Windows.Application.Current?.Dispatcher
+            ?? System.Windows.Threading.Dispatcher.CurrentDispatcher;
+
         try
         {
             ToastNotificationManagerCompat.OnActivated += toastArgs =>
             {
-                var args = ToastArguments.Parse(toastArgs.Argument);
-                if (!args.TryGetValue("action", out var action))
+                if (dispatcher is null || dispatcher.CheckAccess())
                 {
-                    ShowPanelRequested?.Invoke();
+                    HandleActivation(toastArgs.Argument);
                     return;
                 }
 
-                switch (action)
-                {
-                    case "stop_sound":
-                        StopSoundRequested?.Invoke();
-                        break;
-                    case "dismiss":
-                        DismissRequested?.Invoke();
-                        break;
-                    default:
-                        ShowPanelRequested?.Invoke();
-                        break;
-                }
+                dispatcher.Invoke(() => HandleActivation(toastArgs.Argument));
             };
         }
         catch
         {
             // Toast activation is best-effort on unpackaged desktops
+        }
+    }
+
+    private static void HandleActivation(string argument)
+    {
+        var args = ToastArguments.Parse(argument);
+        if (!args.TryGetValue("action", out var action))
+        {
+            ShowPanelRequested?.Invoke();
+            return;
+        }
+
+        switch (action)
+        {
+            case "stop_sound":
+                StopSoundRequested?.Invoke();
+                break;
+            case "dismiss":
+                DismissRequested?.Invoke();
+                break;
+            default:
+                ShowPanelRequested?.Invoke();
+                break;
         }
     }
 
