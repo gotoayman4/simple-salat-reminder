@@ -5,6 +5,11 @@ All notable changes to Simple Salat Reminder are documented here. Format follows
 workflow refuses to publish a version that has no entry here, and a version is
 never reused once released.
 
+## [0.2.8] - 2026-12-07
+
+### Added
+- Settings → General now has a "Check for Updates..." button next to the version number. It runs the same check as the tray menu: a small window reports the result and, when a newer version is waiting, offers to install it and restart.
+
 ## [0.2.7] - 2026-12-07
 
 ### Fixed
