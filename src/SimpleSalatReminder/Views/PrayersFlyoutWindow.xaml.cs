@@ -3,6 +3,7 @@ using SimpleSalatReminder.Helpers;
 using SimpleSalatReminder.Models;
 using SimpleSalatReminder.Services;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Media;
 
 namespace SimpleSalatReminder.Views;
@@ -66,12 +67,23 @@ public partial class PrayersFlyoutWindow : Window
         ColIqamahHeader.Text = LocalizationService.Get("Flyout.IqamahHeader", lang);
         MuteBtn.Content = LocalizationService.Get("Common.Mute", lang);
         DismissBtn.Content = LocalizationService.Get("Common.Dismiss", lang);
-        RefreshBtn.ToolTip = LocalizationService.Get("Flyout.RefreshTip", lang);
-        SettingsBtn.ToolTip = LocalizationService.Get("Flyout.SettingsTip", lang);
+        var refreshTip = LocalizationService.Get("Flyout.RefreshTip", lang);
+        var settingsTip = LocalizationService.Get("Flyout.SettingsTip", lang);
+        RefreshBtn.ToolTip = refreshTip;
+        SettingsBtn.ToolTip = settingsTip;
+
+        // The icon buttons carry a vector glyph instead of text, so name them for assistive tech.
+        AutomationProperties.SetName(RefreshBtn, refreshTip);
+        AutomationProperties.SetName(SettingsBtn, settingsTip);
 
         CardBorder.Background = new SolidColorBrush(isDark ? System.Windows.Media.Color.FromRgb(28, 28, 35) : Colors.White);
         CardBorder.BorderBrush = new SolidColorBrush(isDark ? System.Windows.Media.Color.FromArgb(65, 255, 255, 255) : System.Windows.Media.Color.FromArgb(40, 0, 0, 0));
         Foreground = new SolidColorBrush(isDark ? Colors.White : System.Windows.Media.Color.FromRgb(15, 23, 42));
+
+        // Vector icons follow the card theme so they stay legible on both light and dark surfaces.
+        var iconBrush = new SolidColorBrush(isDark ? System.Windows.Media.Color.FromRgb(229, 231, 235) : System.Windows.Media.Color.FromRgb(31, 41, 55));
+        RefreshIconPath.Fill = iconBrush;
+        SettingsIconPath.Fill = iconBrush;
         DateBox.Background = new SolidColorBrush(isDark ? System.Windows.Media.Color.FromRgb(39, 39, 48) : System.Windows.Media.Color.FromRgb(241, 245, 249));
 
         LocationText.Text = string.IsNullOrWhiteSpace(_controller.LocationLabel) ? app.City : _controller.LocationLabel;
@@ -139,6 +151,11 @@ public partial class PrayersFlyoutWindow : Window
             })
             .ToList();
     }
+
+    internal object RefreshButtonContentForTest => RefreshBtn.Content;
+    internal object SettingsButtonContentForTest => SettingsBtn.Content;
+    internal string RefreshButtonNameForTest => AutomationProperties.GetName(RefreshBtn);
+    internal string SettingsButtonNameForTest => AutomationProperties.GetName(SettingsBtn);
 
     private async void Refresh_Click(object sender, RoutedEventArgs e) => await _controller.RefreshAsync();
     private void Mute_Click(object sender, RoutedEventArgs e) => _controller.Audio.Stop();
