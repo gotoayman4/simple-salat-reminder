@@ -92,6 +92,56 @@ public class UpdateFeedbackTests
     }
 
     [Fact]
+    public void SettingsGeneralTab_UpdateButton_AsksForACheck()
+    {
+        var failure = Run_STA(() =>
+        {
+            // SettingsWindow applies the saved language to the global locale; put it back.
+            var originalLocale = LocaleManager.Default.Current;
+            try
+            {
+                using var controller = new AppController();
+                var window = new SettingsWindow(controller);
+
+                var button = window.CheckUpdatesButtonForTest;
+                var lang = string.IsNullOrWhiteSpace(controller.Settings.DisplayLanguage)
+                    ? "en"
+                    : controller.Settings.DisplayLanguage;
+
+                Assert.Equal(LocalizationService.Get("Tray.CheckUpdates", lang), button.Content as string);
+
+                // The button belongs to the General tab, not to some other page of the dialog.
+                Assert.Same(window.MainTabs.Items[0], FindAncestorTabItem(button));
+
+                var raised = 0;
+                window.UpdateCheckRequested += () => raised++;
+                button.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+
+                Assert.Equal(1, raised);
+                window.Close();
+            }
+            finally
+            {
+                LocaleManager.Default.Current = originalLocale;
+            }
+        });
+
+        if (failure is not null) throw failure;
+    }
+
+    private static System.Windows.Controls.TabItem? FindAncestorTabItem(DependencyObject start)
+    {
+        // The logical tree: before the window is shown the visual tree is not connected yet.
+        var current = start;
+        while (current is not null)
+        {
+            if (current is System.Windows.Controls.TabItem tab) return tab;
+            current = System.Windows.LogicalTreeHelper.GetParent(current);
+        }
+        return null;
+    }
+
+    [Fact]
     public void UpdateWindow_ButtonLabels_AreLocalized_NotHardcodedEnglish()
     {
         var failure = Run_STA(() =>

@@ -53,6 +53,9 @@ public partial class SettingsWindow : Window
 
     private sealed record SoundOption(string Value, string Label);
 
+    /// <summary>Raised when the user asks for an update check from the General tab.</summary>
+    public event Action? UpdateCheckRequested;
+
     public SettingsWindow(AppController controller)
     {
         _controller = controller;
@@ -211,6 +214,7 @@ public partial class SettingsWindow : Window
         StartupCheck.Content = LocalizationService.Get("Gen.Startup", code);
         VersionLabel.Text = LocalizationService.Get("Gen.Version", code);
         VersionValueText.Text = GetAppVersion();
+        CheckUpdatesBtn.Content = LocalizationService.Get("Tray.CheckUpdates", code);
 
         LocHeaderText.Text = LocalizationService.Get("Loc.Header", code);
         AutoDetectBtn.Content = LocalizationService.Get("Loc.AutoDetect", code);
@@ -938,8 +942,12 @@ public partial class SettingsWindow : Window
         Close();
     }
 
+    private void CheckUpdates_Click(object sender, RoutedEventArgs e) => UpdateCheckRequested?.Invoke();
+
     // Test hooks for SettingsWindowSmokeTests (window instantiation + relocalization regression guard).
     internal void ApplyLanguageForTest(string lang) => ApplyLocalization(lang);
+
+    internal System.Windows.Controls.Button CheckUpdatesButtonForTest => CheckUpdatesBtn;
 
     internal int GetSoundOptionCountForTest(string which) => which == "PreAdhan"
         ? PreAdhanSoundBox.Items.Count

@@ -158,6 +158,7 @@ public partial class App : System.Windows.Application
         }
 
         _settingsWindow = new SettingsWindow(_controller);
+        _settingsWindow.UpdateCheckRequested += OnUpdateCheckRequested;
         _settingsWindow.Closed += (_, _) => _settingsWindow = null;
         _settingsWindow.Show();
         _settingsWindow.Activate();

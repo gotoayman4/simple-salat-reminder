@@ -59,7 +59,15 @@
                             <CheckBox x:Name="StartupCheck" Grid.Row="3" Grid.Column="1" Content="Launch automatically on Windows startup" VerticalAlignment="Center"/>
 
                             <TextBlock x:Name="VersionLabel" Text="Version" Grid.Row="4" VerticalAlignment="Center" Foreground="#475569"/>
-                            <TextBlock x:Name="VersionValueText" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#1E293B"/>
+                            <Grid Grid.Row="4" Grid.Column="1" VerticalAlignment="Center">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="14"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="VersionValueText" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#1E293B"/>
+                                <Button x:Name="CheckUpdatesBtn" Grid.Column="2" Content="Check for Updates..." Padding="10,4" Click="CheckUpdates_Click"/>
+                            </Grid>
                         </Grid>
                     </StackPanel>
                 </ScrollViewer>

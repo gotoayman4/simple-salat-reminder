@@ -70,7 +70,10 @@ public class FlyoutIconTests
 
             flyout.MarkRefreshedForTest();
 
-            Assert.Equal(LocalizationService.Get("Flyout.Updated"), flyout.BannerSubtitleForTest);
+            // The panel answers in the user's language, whatever the global locale is.
+            Assert.Equal(
+                LocalizationService.Get("Flyout.Updated", controller.Settings.DisplayLanguage),
+                flyout.BannerSubtitleForTest);
             Assert.NotEqual(before, flyout.BannerSubtitleForTest);
 
             flyout.Close();
