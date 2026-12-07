@@ -68,6 +68,7 @@ public partial class App : System.Windows.Application
         _tray.OpenSettingsRequested += OpenSettings;
         _tray.ExitRequested += ExitApp;
         _tray.UpdateCheckRequested += OnUpdateCheckRequested;
+        _tray.UpdateInstallRequested += OnUpdateInstallRequested;
         _tray.BalloonClicked += OnUpdateBalloonClicked;
 
         _miniPill.FlyoutRequested += ToggleFlyout;
@@ -79,6 +80,9 @@ public partial class App : System.Windows.Application
 
         _updateService = new UpdateService();
         _updateService.UpdateDownloaded += v => Dispatcher.Invoke(() => OnUpdateDownloaded(v));
+        _updateService.CheckStarted += () => Dispatcher.Invoke(() => _tray?.SetUpdateState(UpdateMenuState.Checking));
+        _updateService.CheckFinished += () => Dispatcher.Invoke(() => _tray?.SetUpdateState(
+            _updateService.HasPendingInstall ? UpdateMenuState.Ready : UpdateMenuState.Idle));
         _updateService.UpToDate += () => Dispatcher.Invoke(() => _tray?.ShowBalloon(
             LocalizationService.Get("Update.Title"), LocalizationService.Get("Update.UpToDate")));
         _updateService.CheckFailed += msg => Dispatcher.Invoke(() => _tray?.ShowBalloon(
@@ -191,13 +195,25 @@ public partial class App : System.Windows.Application
         base.OnExit(e);
     }
 
+    /// <summary>
+    /// Manual update check. Every path answers the user: an acknowledgement, an
+    /// explanation, or the outcome — never a silent no-op.
+    /// </summary>
     private void OnUpdateCheckRequested()
     {
         if (_tray is null || _updateService is null) return;
-        if (!_updateService.IsInstalled) return;
 
-        // One balloon per check: the outcome (ready / up-to-date / failed)
-        // arrives on its own — no intermediate "checking" prompt.
+        var response = UpdateService.DecideResponse(_updateService.IsInstalled, _updateService.IsChecking);
+        var messageKey = UpdateService.ResponseMessageKey(response);
+
+        if (response != UpdateCheckResponse.StartCheck)
+        {
+            _tray.ShowBalloon(LocalizationService.Get("Update.Title"), LocalizationService.Get(messageKey));
+            return;
+        }
+
+        // Acknowledge the click first: the check itself takes seconds (API + download + patch).
+        _tray.ShowBalloon(LocalizationService.Get("Update.Title"), LocalizationService.Get(messageKey));
         _ = _updateService.CheckNowAsync();
     }
 
@@ -205,11 +221,22 @@ public partial class App : System.Windows.Application
     private void OnUpdateDownloaded(string version)
     {
         _updateReadyToRestart = true;
+        _tray?.SetUpdateState(UpdateMenuState.Ready);
         _tray?.ShowBalloon(LocalizationService.Get("Update.Title"),
             string.Format(LocalizationService.Get("Update.Ready"), version));
     }
 
+    private void OnUpdateInstallRequested()
+    {
+        InstallPendingUpdate();
+    }
+
     private void OnUpdateBalloonClicked()
+    {
+        InstallPendingUpdate();
+    }
+
+    private void InstallPendingUpdate()
     {
         if (_tray is null || _updateService is null) return;
         if (!_updateReadyToRestart) return;

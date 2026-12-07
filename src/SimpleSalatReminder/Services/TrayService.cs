@@ -8,6 +8,14 @@ using System.Runtime.InteropServices;
 
 namespace SimpleSalatReminder.Services;
 
+/// <summary>State of the tray's update entry, so the action always shows where the update flow stands.</summary>
+public enum UpdateMenuState
+{
+    Idle,
+    Checking,
+    Ready,
+}
+
 public sealed class TrayService : IDisposable
 {
     [DllImport("user32.dll", SetLastError = true)]
@@ -23,6 +31,8 @@ public sealed class TrayService : IDisposable
     private readonly System.Windows.Forms.ToolStripMenuItem _settingsItem;
     private readonly System.Windows.Forms.ToolStripMenuItem _quitItem;
     private string _lastBadgeKey = string.Empty;
+    private string _lastLang = "en";
+    private UpdateMenuState _updateState = UpdateMenuState.Idle;
 
     public event Action? ToggleFlyoutRequested;
     public event Action? TogglePillRequested;
@@ -32,6 +42,7 @@ public sealed class TrayService : IDisposable
     public event Action? DismissRequested;
     public event Action? ExitRequested;
     public event Action? UpdateCheckRequested;
+    public event Action? UpdateInstallRequested;
     public event Action? BalloonClicked;
 
     public TrayService()
@@ -42,7 +53,12 @@ public sealed class TrayService : IDisposable
         _resetPosItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Tray.ResetPos"), null, (_, _) => ResetPillPositionRequested?.Invoke());
         _dismissItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Tray.Dismiss"), null, (_, _) => DismissRequested?.Invoke());
         _refreshItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Common.Refresh"), null, (_, _) => RefreshRequested?.Invoke());
-        _updateItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Tray.CheckUpdates"), null, (_, _) => UpdateCheckRequested?.Invoke());
+        _updateItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Tray.CheckUpdates"), null, (_, _) =>
+        {
+            // A downloaded update installs from the menu too — the balloon is not the only way in.
+            if (_updateState == UpdateMenuState.Ready) UpdateInstallRequested?.Invoke();
+            else UpdateCheckRequested?.Invoke();
+        });
         _settingsItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Common.Settings"), null, (_, _) => OpenSettingsRequested?.Invoke());
         _quitItem = new System.Windows.Forms.ToolStripMenuItem(LocalizationService.Get("Common.Quit"), null, (_, _) => ExitRequested?.Invoke());
 
@@ -80,6 +96,7 @@ public sealed class TrayService : IDisposable
     public void Update(ReminderSnapshot snapshot, AppSettings settings, bool isAudioPlaying)
     {
         var lang = settings.DisplayLanguage;
+        _lastLang = lang;
         _openItem.Text = LocalizationService.Get("Tray.Open", lang);
         _togglePillItem.Text = settings.Appearance.ViewMode == FixedViewMode.TrayAndMiniPill
             ? LocalizationService.Get("Tray.HidePill", lang)
@@ -87,7 +104,12 @@ public sealed class TrayService : IDisposable
         _resetPosItem.Text = LocalizationService.Get("Tray.ResetPos", lang);
         _dismissItem.Text = LocalizationService.Get("Tray.Dismiss", lang);
         _refreshItem.Text = LocalizationService.Get("Common.Refresh", lang);
-        _updateItem.Text = LocalizationService.Get("Tray.CheckUpdates", lang);
+        _updateItem.Text = _updateState switch
+        {
+            UpdateMenuState.Checking => LocalizationService.Get("Tray.CheckingUpdates", lang),
+            UpdateMenuState.Ready => LocalizationService.Get("Tray.UpdateReady", lang),
+            _ => LocalizationService.Get("Tray.CheckUpdates", lang),
+        };
         _settingsItem.Text = LocalizationService.Get("Common.Settings", lang);
         _quitItem.Text = LocalizationService.Get("Common.Quit", lang);
         _dismissItem.Enabled = isAudioPlaying || snapshot.IsAlertActive;
@@ -120,6 +142,19 @@ public sealed class TrayService : IDisposable
         };
 
         UpdateIcon(badgeText, bg);
+    }
+
+    /// <summary>Moves the update entry between checking / ready / idle so the state is visible in the menu.</summary>
+    public void SetUpdateState(UpdateMenuState state)
+    {
+        if (_updateState == state) return;
+        _updateState = state;
+        _updateItem.Text = state switch
+        {
+            UpdateMenuState.Checking => LocalizationService.Get("Tray.CheckingUpdates", _lastLang),
+            UpdateMenuState.Ready => LocalizationService.Get("Tray.UpdateReady", _lastLang),
+            _ => LocalizationService.Get("Tray.CheckUpdates", _lastLang),
+        };
     }
 
     private void UpdateIcon(string text, Color bgColor)

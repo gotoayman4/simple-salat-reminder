@@ -3,6 +3,17 @@ using Velopack.Sources;
 
 namespace SimpleSalatReminder.Services;
 
+/// <summary>How the tray's update action answers a click.</summary>
+public enum UpdateCheckResponse
+{
+    /// <summary>Start a fresh check.</summary>
+    StartCheck,
+    /// <summary>The build is not installed, so updates do not apply.</summary>
+    NotInstalled,
+    /// <summary>A check is already running.</summary>
+    AlreadyChecking,
+}
+
 /// <summary>
 /// Velopack-based auto-updater against the public GitHub Releases feed.
 /// GitHub Releases is the only update feed and no token ships in the app.
@@ -25,6 +36,16 @@ public sealed class UpdateService : IDisposable
     private System.Threading.Timer? _recheckTimer;
     private UpdateInfo? _downloadedUpdate;
     private int _busy;
+    private volatile bool _isChecking;
+
+    /// <summary>True while a check (manual or scheduled) is in flight. A manual click during a check is answered, not ignored.</summary>
+    public bool IsChecking => _isChecking;
+
+    /// <summary>A check started. Raised on a background thread.</summary>
+    public event Action? CheckStarted;
+
+    /// <summary>A check finished (success, up-to-date or failure). Raised on a background thread.</summary>
+    public event Action? CheckFinished;
 
     /// <summary>An update finished downloading and is ready to install (version string). Raised from a background thread.</summary>
     public event Action<string>? UpdateDownloaded;
@@ -50,6 +71,22 @@ public sealed class UpdateService : IDisposable
     /// </summary>
     public Task CheckNowAsync() => CheckAndDownloadAsync(silent: false);
 
+    /// <summary>What the update action must do for the current state. Every case answers the user.</summary>
+    public static UpdateCheckResponse DecideResponse(bool isInstalled, bool isChecking)
+    {
+        if (!isInstalled) return UpdateCheckResponse.NotInstalled;
+        if (isChecking) return UpdateCheckResponse.AlreadyChecking;
+        return UpdateCheckResponse.StartCheck;
+    }
+
+    /// <summary>The message the user sees for a given response (a localization key).</summary>
+    public static string ResponseMessageKey(UpdateCheckResponse response) => response switch
+    {
+        UpdateCheckResponse.NotInstalled => "Update.NotInstalled",
+        UpdateCheckResponse.AlreadyChecking => "Update.AlreadyChecking",
+        _ => "Update.Checking",
+    };
+
     /// <summary>
     /// Schedules a silent background check shortly after startup, then every few
     /// hours. Updates are downloaded automatically; the ready-to-install prompt
@@ -65,7 +102,13 @@ public sealed class UpdateService : IDisposable
 
     private async Task CheckAndDownloadAsync(bool silent)
     {
-        if (!IsInstalled || Interlocked.Exchange(ref _busy, 1) == 1) return;
+        if (!IsInstalled) return;
+
+        // A check is already running: answer the caller instead of dropping the request silently.
+        if (Interlocked.Exchange(ref _busy, 1) == 1) return;
+
+        _isChecking = true;
+        CheckStarted?.Invoke();
         try
         {
             var info = await _manager.CheckForUpdatesAsync();
@@ -107,7 +150,9 @@ public sealed class UpdateService : IDisposable
         }
         finally
         {
+            _isChecking = false;
             Interlocked.Exchange(ref _busy, 0);
+            CheckFinished?.Invoke();
         }
     }
 
