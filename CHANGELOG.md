@@ -5,6 +5,13 @@ All notable changes to Simple Salat Reminder are documented here. Format follows
 workflow refuses to publish a version that has no entry here, and a version is
 never reused once released.
 
+## [0.2.6] - 2026-12-07
+
+### Fixed
+- "Check for Updates..." now answers you inside the app instead of relying on a notification balloon that never appeared. Clicking it opens a small window that confirms the click while the check runs, then tells you the result: "You are running version 0.2.6. No update is available." when there is nothing newer, "Version 0.2.7 is ready to install." with an "Install and restart" button when an update is waiting, or the error text when the check fails.
+- An update that arrives from the background check shows that same window, but without pulling focus away from whatever you are doing.
+- The refresh and settings icons on the prayer panel are drawn as proper vector shapes now. The emoji characters they used came from a colour font and showed up as blurry, speckled blobs; they also carry readable names for screen readers.
+
 ## [0.2.5] - 2026-12-07
 
 ### Fixed
