@@ -5,6 +5,12 @@ All notable changes to Simple Salat Reminder are documented here. Format follows
 workflow refuses to publish a version that has no entry here, and a version is
 never reused once released.
 
+## [0.2.7] - 2026-12-07
+
+### Fixed
+- The refresh and settings icons on the prayer panel are readable again. They were tinted to the panel theme, but the buttons themselves stay light, so on a dark panel the icons turned pale and almost disappeared.
+- The refresh icon on the prayer panel no longer looks dead. Refreshing usually returns the same times, so nothing on the panel changed and the button seemed to do nothing; the panel now says it is refreshing and then confirms "Prayer times updated." / "تم تحديث مواقيت الصلاة.".
+
 ## [0.2.6] - 2026-12-07
 
 ### Fixed
