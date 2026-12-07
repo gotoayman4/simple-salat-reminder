@@ -116,6 +116,7 @@ public static partial class LocalizationService
         ["Flyout.AdhanAt"] = "الأذان {0} • متبقي {1}",
         ["Flyout.IqamahIn"] = "الإقامة خلال {0} (الساعة {1})",
         ["Flyout.Refreshing"] = "جاري تحديث مواقيت الصلاة...",
+        ["Flyout.Updated"] = "تم تحديث مواقيت الصلاة.",
         ["Flyout.NoSchedule"] = "لا توجد مواقيت محملة",
         ["Flyout.ConfigureHint"] = "افتح الإعدادات لتحديد الموقع.",
 

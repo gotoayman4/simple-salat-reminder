@@ -5,12 +5,15 @@ using SimpleSalatReminder.Services;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Media;
+using System.Windows.Threading;
 
 namespace SimpleSalatReminder.Views;
 
 public partial class PrayersFlyoutWindow : Window
 {
     private readonly AppController _controller;
+    private bool _justRefreshed;
+    private DispatcherTimer? _refreshedTimer;
 
     public event Action? SettingsRequested;
 
@@ -80,10 +83,9 @@ public partial class PrayersFlyoutWindow : Window
         CardBorder.BorderBrush = new SolidColorBrush(isDark ? System.Windows.Media.Color.FromArgb(65, 255, 255, 255) : System.Windows.Media.Color.FromArgb(40, 0, 0, 0));
         Foreground = new SolidColorBrush(isDark ? Colors.White : System.Windows.Media.Color.FromRgb(15, 23, 42));
 
-        // Vector icons follow the card theme so they stay legible on both light and dark surfaces.
-        var iconBrush = new SolidColorBrush(isDark ? System.Windows.Media.Color.FromRgb(229, 231, 235) : System.Windows.Media.Color.FromRgb(31, 41, 55));
-        RefreshIconPath.Fill = iconBrush;
-        SettingsIconPath.Fill = iconBrush;
+        // The icon glyphs keep the dark fill declared in XAML on purpose: the buttons use
+        // the default theme chrome, which is light whatever the card theme is, so a glyph
+        // tinted to the card would vanish on its own button.
         DateBox.Background = new SolidColorBrush(isDark ? System.Windows.Media.Color.FromRgb(39, 39, 48) : System.Windows.Media.Color.FromRgb(241, 245, 249));
 
         LocationText.Text = string.IsNullOrWhiteSpace(_controller.LocationLabel) ? app.City : _controller.LocationLabel;
@@ -106,20 +108,29 @@ public partial class PrayersFlyoutWindow : Window
         };
         BannerBox.Background = new SolidColorBrush(System.Windows.Media.Color.FromArgb(45, accent.R, accent.G, accent.B));
 
+        var statusKey = _controller.IsRefreshing ? "Flyout.Refreshing" : _justRefreshed ? "Flyout.Updated" : null;
+
         if (snap.ActivePrayer is not null)
         {
             var cd = AppHelpers.FormatCountdown(snap.Countdown, true);
             BannerTitle.Text = snap.IsIqamahPhase
                 ? $"{snap.ActivePrayer.DisplayName} — {LocalizationService.Get("Pill.Iqamah", lang)}"
                 : $"{LocalizationService.Get("Flyout.Next", lang)}: {snap.ActivePrayer.DisplayName}";
-            BannerSubtitle.Text = snap.IsIqamahPhase
-                ? string.Format(LocalizationService.Get("Flyout.IqamahIn", lang), cd, AppHelpers.FormatTime(snap.ActivePrayer.IqamahTime!.Value, app))
-                : string.Format(LocalizationService.Get("Flyout.AdhanAt", lang), AppHelpers.FormatTime(snap.ActivePrayer.AdhanTime, app), cd);
+
+            // A refresh that returns the same times changes nothing on screen, so the
+            // subtitle reports the refresh itself while it runs and just after it ends.
+            BannerSubtitle.Text = statusKey is not null
+                ? LocalizationService.Get(statusKey, lang)
+                : snap.IsIqamahPhase
+                    ? string.Format(LocalizationService.Get("Flyout.IqamahIn", lang), cd, AppHelpers.FormatTime(snap.ActivePrayer.IqamahTime!.Value, app))
+                    : string.Format(LocalizationService.Get("Flyout.AdhanAt", lang), AppHelpers.FormatTime(snap.ActivePrayer.AdhanTime, app), cd);
         }
         else
         {
             BannerTitle.Text = _controller.IsRefreshing ? LocalizationService.Get("Flyout.Refreshing", lang) : LocalizationService.Get("Flyout.NoSchedule", lang);
-            BannerSubtitle.Text = LocalizationService.Get("Flyout.ConfigureHint", lang);
+            BannerSubtitle.Text = _justRefreshed
+                ? LocalizationService.Get("Flyout.Updated", lang)
+                : LocalizationService.Get("Flyout.ConfigureHint", lang);
         }
 
         if (!string.IsNullOrWhiteSpace(_controller.ErrorMessage))
@@ -156,8 +167,38 @@ public partial class PrayersFlyoutWindow : Window
     internal object SettingsButtonContentForTest => SettingsBtn.Content;
     internal string RefreshButtonNameForTest => AutomationProperties.GetName(RefreshBtn);
     internal string SettingsButtonNameForTest => AutomationProperties.GetName(SettingsBtn);
+    internal System.Windows.Media.Brush RefreshIconFillForTest => RefreshIconPath.Fill;
+    internal System.Windows.Media.Brush SettingsIconFillForTest => SettingsIconPath.Fill;
+    internal System.Windows.Media.Brush RefreshButtonBackgroundForTest => RefreshBtn.Background;
+    internal System.Windows.Media.Brush SettingsButtonBackgroundForTest => SettingsBtn.Background;
+    internal string BannerSubtitleForTest => BannerSubtitle.Text;
+    internal void MarkRefreshedForTest() => ShowRefreshed();
 
-    private async void Refresh_Click(object sender, RoutedEventArgs e) => await _controller.RefreshAsync();
+    private async void Refresh_Click(object sender, RoutedEventArgs e)
+    {
+        if (_controller.IsRefreshing) return;
+
+        await _controller.RefreshAsync();
+        ShowRefreshed();
+    }
+
+    /// <summary>Reports the finished refresh for a moment, then returns the banner to normal.</summary>
+    private void ShowRefreshed()
+    {
+        _justRefreshed = true;
+        RefreshView();
+
+        _refreshedTimer?.Stop();
+        _refreshedTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(3) };
+        _refreshedTimer.Tick += (_, _) =>
+        {
+            _refreshedTimer!.Stop();
+            _justRefreshed = false;
+            RefreshView();
+        };
+        _refreshedTimer.Start();
+    }
+
     private void Mute_Click(object sender, RoutedEventArgs e) => _controller.Audio.Stop();
     private void Dismiss_Click(object sender, RoutedEventArgs e) => _controller.DismissActiveAlert();
     private void Settings_Click(object sender, RoutedEventArgs e)

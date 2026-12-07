@@ -122,6 +122,7 @@ public static partial class LocalizationService
         ["Flyout.AdhanAt"] = "Adhan at {0} • in {1}",
         ["Flyout.IqamahIn"] = "Iqamah in {0} (at {1})",
         ["Flyout.Refreshing"] = "Refreshing prayer times...",
+        ["Flyout.Updated"] = "Prayer times updated.",
         ["Flyout.NoSchedule"] = "No schedule loaded",
         ["Flyout.ConfigureHint"] = "Open Settings to configure location.",
 
