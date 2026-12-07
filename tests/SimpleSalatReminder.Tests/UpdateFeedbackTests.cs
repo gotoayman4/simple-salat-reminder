@@ -1,11 +1,14 @@
+using AwqatSalaat.Helpers;
 using SimpleSalatReminder.Services;
+using SimpleSalatReminder.Views;
+using System.Windows;
 using Xunit;
 
 namespace SimpleSalatReminder.Tests;
 
 /// <summary>
-/// The tray's update action must always answer the user: a click that produces
-/// no visible response reads as "the button is broken".
+/// The update action must report itself inside the app: the tray balloon is not a
+/// dependable channel (it is silent where the app's notifications are suppressed).
 /// </summary>
 public class UpdateFeedbackTests
 {
@@ -40,9 +43,97 @@ public class UpdateFeedbackTests
     [InlineData("Tray.CheckUpdates")]
     [InlineData("Tray.CheckingUpdates")]
     [InlineData("Tray.UpdateReady")]
-    public void UpdateMenuLabels_Exist_InBothLanguages(string key)
+    [InlineData("Update.UpToDateDetailed")]
+    [InlineData("Update.ReadyDetailed")]
+    [InlineData("Update.InstallNow")]
+    [InlineData("Update.Later")]
+    [InlineData("Update.Ok")]
+    public void UpdateStrings_Exist_InBothLanguages(string key)
     {
         Assert.NotEqual(key, LocalizationService.Get(key, "en"));
         Assert.NotEqual(key, LocalizationService.Get(key, "ar"));
+    }
+
+    [Theory]
+    [InlineData("en")]
+    [InlineData("ar")]
+    public void OutcomeMessages_NameTheVersionNumber(string lang)
+    {
+        Assert.Contains("0.2.5", UpdateService.UpToDateMessage("0.2.5", lang));
+        Assert.Contains("0.2.6", UpdateService.ReadyMessage("0.2.6", lang));
+    }
+
+    [Fact]
+    public void UpdateWindow_AcknowledgesTheClick_ThenReportsTheOutcome()
+    {
+        var failure = Run_STA(() =>
+        {
+            var window = new UpdateWindow();
+
+            window.ShowChecking();
+            Assert.True(window.IsCheckingForTest);
+            Assert.Equal(LocalizationService.Get("Update.Checking"), window.MessageForTest);
+            Assert.False(window.PrimaryButtonVisibleForTest);
+
+            window.ShowOutcome("Version 0.2.6 is ready to install.", offerInstall: true);
+            Assert.False(window.IsCheckingForTest);
+            Assert.Equal("Version 0.2.6 is ready to install.", window.MessageForTest);
+            Assert.True(window.OffersInstallForTest);
+            Assert.True(window.PrimaryButtonVisibleForTest);
+
+            window.ShowOutcome("You are running version 0.2.5. No update is available.", offerInstall: false);
+            Assert.False(window.OffersInstallForTest);
+            Assert.Equal("You are running version 0.2.5. No update is available.", window.MessageForTest);
+
+            window.Close();
+        });
+
+        if (failure is not null) throw failure;
+    }
+
+    [Fact]
+    public void UpdateWindow_ButtonLabels_AreLocalized_NotHardcodedEnglish()
+    {
+        var failure = Run_STA(() =>
+        {
+            var original = LocaleManager.Default.Current;
+            try
+            {
+                LocaleManager.Default.Current = "ar";
+                var window = new UpdateWindow();
+                window.ShowOutcome("الإصدار جاهز", offerInstall: true);
+
+                Assert.Equal(LocalizationService.Get("Update.Later", "ar"), window.LaterButtonContentForTest);
+                Assert.Equal(LocalizationService.Get("Update.InstallNow", "ar"), window.PrimaryButtonContentForTest);
+
+                window.Close();
+            }
+            finally
+            {
+                LocaleManager.Default.Current = original;
+            }
+        });
+
+        if (failure is not null) throw failure;
+    }
+
+    private static Exception? Run_STA(Action action)
+    {
+        Exception? captured = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                action();
+            }
+            catch (Exception ex)
+            {
+                captured = ex;
+            }
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+        return captured;
     }
 }

@@ -131,6 +131,14 @@ public static class AppHelpers
             : dt.ToString(settings.ShortTimePattern, culture);
     }
 
+    /// <summary>The running app version (for example 0.2.5).</summary>
+    public static string GetAppVersion()
+    {
+        // The app's own assembly, not the entry assembly: a host may differ from the app.
+        var ver = typeof(AppHelpers).Assembly.GetName().Version;
+        return ver is null ? "?" : $"{ver.Major}.{ver.Minor}.{ver.Build}";
+    }
+
     public static bool IsForegroundAppFullscreen()
     {
         try

@@ -87,6 +87,14 @@ public sealed class UpdateService : IDisposable
         _ => "Update.Checking",
     };
 
+    /// <summary>"You are running version X. No update is available."</summary>
+    public static string UpToDateMessage(string version, string? lang = null) =>
+        string.Format(LocalizationService.Get("Update.UpToDateDetailed", lang), version);
+
+    /// <summary>"Version X is ready to install."</summary>
+    public static string ReadyMessage(string version, string? lang = null) =>
+        string.Format(LocalizationService.Get("Update.ReadyDetailed", lang), version);
+
     /// <summary>
     /// Schedules a silent background check shortly after startup, then every few
     /// hours. Updates are downloaded automatically; the ready-to-install prompt

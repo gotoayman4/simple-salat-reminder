@@ -103,6 +103,11 @@ public static partial class LocalizationService
         ["Update.Checking"] = "جارٍ التحقق من وجود تحديثات...",
         ["Update.AlreadyChecking"] = "يوجد تحقق من التحديثات قيد التشغيل بالفعل. يُرجى الانتظار قليلاً.",
         ["Update.NotInstalled"] = "التحديثات متاحة فقط للنسخة المثبتة من التطبيق.",
+        ["Update.UpToDateDetailed"] = "أنت تستخدم الإصدار {0}. لا يوجد تحديث متاح.",
+        ["Update.ReadyDetailed"] = "الإصدار {0} جاهز للتثبيت. أعد التشغيل الآن، أو ثبّته لاحقًا من قائمة شريط النظام.",
+        ["Update.InstallNow"] = "التثبيت وإعادة التشغيل",
+        ["Update.Later"] = "لاحقًا",
+        ["Update.Ok"] = "موافق",
 
         ["Flyout.Next"] = "الصلاة القادمة",
         ["Flyout.IqamahHeader"] = "الإقامة",

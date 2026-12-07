@@ -108,6 +108,11 @@ public static partial class LocalizationService
         ["Update.Checking"] = "Checking for updates...",
         ["Update.AlreadyChecking"] = "An update check is already running. Please wait a moment.",
         ["Update.NotInstalled"] = "Updates are only available for the installed version of the app.",
+        ["Update.UpToDateDetailed"] = "You are running version {0}. No update is available.",
+        ["Update.ReadyDetailed"] = "Version {0} is ready to install. Restart now, or install it later from the tray menu.",
+        ["Update.InstallNow"] = "Install and restart",
+        ["Update.Later"] = "Later",
+        ["Update.Ok"] = "OK",
 
         // Flyout
         ["Flyout.Next"] = "Next",

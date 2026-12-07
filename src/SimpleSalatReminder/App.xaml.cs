@@ -1,3 +1,4 @@
+using SimpleSalatReminder.Helpers;
 using SimpleSalatReminder.Models;
 using SimpleSalatReminder.Services;
 using SimpleSalatReminder.Views;
@@ -15,6 +16,7 @@ public partial class App : System.Windows.Application
     private PrayersFlyoutWindow? _flyout;
     private SettingsWindow? _settingsWindow;
     private UpdateService? _updateService;
+    private UpdateWindow? _updateWindow;
     private bool _updateReadyToRestart;
 
     protected override async void OnStartup(StartupEventArgs e)
@@ -83,10 +85,8 @@ public partial class App : System.Windows.Application
         _updateService.CheckStarted += () => Dispatcher.Invoke(() => _tray?.SetUpdateState(UpdateMenuState.Checking));
         _updateService.CheckFinished += () => Dispatcher.Invoke(() => _tray?.SetUpdateState(
             _updateService.HasPendingInstall ? UpdateMenuState.Ready : UpdateMenuState.Idle));
-        _updateService.UpToDate += () => Dispatcher.Invoke(() => _tray?.ShowBalloon(
-            LocalizationService.Get("Update.Title"), LocalizationService.Get("Update.UpToDate")));
-        _updateService.CheckFailed += msg => Dispatcher.Invoke(() => _tray?.ShowBalloon(
-            LocalizationService.Get("Update.Title"), string.Format(LocalizationService.Get("Update.Failed"), msg)));
+        _updateService.UpToDate += () => Dispatcher.Invoke(() => OnUpdateUpToDate());
+        _updateService.CheckFailed += msg => Dispatcher.Invoke(() => OnUpdateCheckFailed(msg));
 
         await _controller.StartAsync();
 
@@ -208,13 +208,66 @@ public partial class App : System.Windows.Application
 
         if (response != UpdateCheckResponse.StartCheck)
         {
-            _tray.ShowBalloon(LocalizationService.Get("Update.Title"), LocalizationService.Get(messageKey));
+            ShowUpdateOutcome(LocalizationService.Get(messageKey), offerInstall: false);
             return;
         }
 
-        // Acknowledge the click first: the check itself takes seconds (API + download + patch).
-        _tray.ShowBalloon(LocalizationService.Get("Update.Title"), LocalizationService.Get(messageKey));
+        // Acknowledge the click inside the app right away: the check itself takes seconds.
+        ShowUpdateChecking();
         _ = _updateService.CheckNowAsync();
+    }
+
+    private void OnUpdateUpToDate()
+    {
+        var message = UpdateService.UpToDateMessage(AppHelpers.GetAppVersion());
+        _tray?.ShowBalloon(LocalizationService.Get("Update.Title"), LocalizationService.Get("Update.UpToDate"));
+        ShowUpdateOutcome(message, offerInstall: false);
+    }
+
+    private void OnUpdateCheckFailed(string reason)
+    {
+        var message = string.Format(LocalizationService.Get("Update.Failed"), reason);
+        _tray?.ShowBalloon(LocalizationService.Get("Update.Title"), message);
+        ShowUpdateOutcome(message, offerInstall: false);
+    }
+
+    /// <summary>Shows the update window, creating it when needed.</summary>
+    private UpdateWindow EnsureUpdateWindow()
+    {
+        if (_updateWindow is not null && _updateWindow.IsVisible) return _updateWindow;
+
+        var window = new UpdateWindow();
+        window.InstallRequested += InstallPendingUpdate;
+        window.Closed += (_, _) =>
+        {
+            // Only clear the field if this is still the current window.
+            if (ReferenceEquals(_updateWindow, window)) _updateWindow = null;
+        };
+        _updateWindow = window;
+        return window;
+    }
+
+    private void ShowUpdateChecking()
+    {
+        var window = EnsureUpdateWindow();
+        window.ShowChecking();
+        if (!window.IsVisible) window.Show();
+        window.Activate();
+    }
+
+    private void ShowUpdateOutcome(string message, bool offerInstall, bool activate = true)
+    {
+        var window = EnsureUpdateWindow();
+        window.ShowOutcome(message, offerInstall);
+        if (!window.IsVisible)
+        {
+            if (activate) window.Show();
+            else window.ShowPassive();
+        }
+        else if (activate)
+        {
+            window.Activate();
+        }
     }
 
     /// <summary>The single update notification: the download is already done; installing is the user's call.</summary>
@@ -224,6 +277,9 @@ public partial class App : System.Windows.Application
         _tray?.SetUpdateState(UpdateMenuState.Ready);
         _tray?.ShowBalloon(LocalizationService.Get("Update.Title"),
             string.Format(LocalizationService.Get("Update.Ready"), version));
+
+        // A background download must not steal focus from whatever the user is doing.
+        ShowUpdateOutcome(UpdateService.ReadyMessage(version), offerInstall: true, activate: false);
     }
 
     private void OnUpdateInstallRequested()

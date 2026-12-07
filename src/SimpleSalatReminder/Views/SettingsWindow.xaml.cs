@@ -167,11 +167,7 @@ public partial class SettingsWindow : Window
         UpdateSoundRowEnabled();
     }
 
-    private static string GetAppVersion()
-    {
-        var ver = System.Reflection.Assembly.GetEntryAssembly()?.GetName().Version;
-        return ver is null ? "?" : $"{ver.Major}.{ver.Minor}.{ver.Build}";
-    }
+    private static string GetAppVersion() => AppHelpers.GetAppVersion();
 
     private void ApplyLocalization(string? lang)
     {
