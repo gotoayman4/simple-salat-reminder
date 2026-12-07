@@ -5,6 +5,12 @@ All notable changes to Simple Salat Reminder are documented here. Format follows
 workflow refuses to publish a version that has no entry here, and a version is
 never reused once released.
 
+## [0.2.5] - 2026-12-07
+
+### Fixed
+- "Check for Updates..." in the tray menu now always answers you. The click is confirmed straight away instead of leaving you in front of a silent app while the check runs, a check that is already running tells you so instead of being ignored, and a build that is not installed explains that updates apply to the installed version.
+- The tray update entry now shows where the update stands — "Checking for updates..." while it runs, "Update ready — click to install" once the download is done — and a downloaded update can be installed straight from that menu, so the result no longer disappears when the notification expires.
+
 ## [0.2.4] - 2026-12-07
 
 ### Fixed
